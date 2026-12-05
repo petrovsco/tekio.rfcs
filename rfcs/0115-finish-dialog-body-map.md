@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-05
 last_updated: 2026-12-05
 status: in progress
-status_note: built on branch claude/project-thread-0bdlj0 of tekio (v2.2.87); Home's 14-day window of 20 confirmed by Peter 2026-12-05; a screenshot is with him for a direction check.
+status_note: built on branch claude/project-thread-0bdlj0 of tekio (v2.2.88); Home's 14-day window of 20 confirmed by Peter 2026-12-05; a screenshot is with him for a direction check.
 label: feature
 ---
 
