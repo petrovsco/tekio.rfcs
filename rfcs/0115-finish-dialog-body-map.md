@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-05
 last_updated: 2026-12-05
 status: in progress
-status_note: built on branch claude/project-thread-0bdlj0 of tekio; a screenshot is with Peter for a direction check, and the window question (14 days of 20, as Home) waits on his answer.
+status_note: built on branch claude/project-thread-0bdlj0 of tekio (v2.2.87); Home's 14-day window of 20 confirmed by Peter 2026-12-05; a screenshot is with him for a direction check.
 label: feature
 ---
 
@@ -72,7 +72,7 @@ Home, after the dialog has gone.
 - **Home's 14-day window, not a new one.** The request named "sets per 20
   days"; the map's shading is the 14-day count against 20, and digits that
   disagree with the shading next to them would be a second read of one fact.
-  Pending Peter's answer — see below.
+  Peter confirmed this on a card, 2026-12-05.
 
 ## Acceptance
 
@@ -86,5 +86,4 @@ Home, after the dialog has gone.
 
 ## Unresolved questions
 
-- Window and target: Home's last 14 days of 20 sets (built), or a 20-day window
-  as dictated. Asked on a card 2026-12-05.
+None. The window and target are Home's (Peter, 2026-12-05).
