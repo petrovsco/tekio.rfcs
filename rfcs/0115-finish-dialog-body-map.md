@@ -17,7 +17,8 @@ Weights tab asks "Finish it?" in a dialog (tekio v2.2.68, v2.2.73). That dialog
 now also shows Home's body map twice, side by side: the muscle read **before**
 this entry and **after** it. The muscles the entry reaches are edged in ink on
 both, and under the maps a row per reached muscle gives its weighted sets in
-the muscle window, before → after, against the window target.
+the muscle window, before → after ("Target is 20"). Two lines then name the
+muscle-linked quality the sets mostly trained: this entry's, and the window's.
 
 ![](0115/1-superset-dialog.png)
 
@@ -59,6 +60,12 @@ Home, after the dialog has gone.
   without the lifts' entries, and the log with the lifts as the form holds
   them (the last tick's write may still be in flight). Read date is today, as
   Home's.
+- Under the rows, "This exercise / superset: mostly <quality>, N of M sets" and
+  "Last 14 days: mostly <quality>, N of M sets", from `muscleStimulus`'s plain
+  per-quality set counts (rep bands as the Adaptations read classifies them; a
+  set counts for every quality its band covers, so 6-rep sets count as both
+  strength and hypertrophy). Ties are named together. Added at Peter's ask,
+  2026-12-05, with the caption changed to "Target is 20".
 - With no muscle reached (a lift with no muscle links yet) the dialog is as
   before.
 
@@ -81,6 +88,8 @@ Home, after the dialog has gone.
 - [ ] A superset's dialog counts every lift of it in After and none in Before.
 - [ ] The rows' numbers equal Home's muscle sheet for the same muscle after the
       entry is finished.
+- [ ] The dialog names the quality mostly trained by the entry and over the
+      last 14 days.
 - [ ] A lift with no muscle links shows the dialog as before.
 - [ ] Checked on a 412 px phone on staging.
 
