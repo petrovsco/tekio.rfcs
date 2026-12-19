@@ -2,10 +2,10 @@
 title: Android and iOS apps beside the web app
 authors: [Peter Petrov]
 created: 2026-10-04
-last_updated: 2026-10-23
-status: backlog
-status_note: "Approach decided 2026-10-05 by Peter: native apps, Swift for iOS and Kotlin for Android, beside the web app. The API (0094) is done since 2026-10-23 and serves the reads computed on the server, so nothing outside this RFC blocks it."
-label: backlog
+last_updated: 2026-12-19
+status: planned
+status_note: "Native Kotlin confirmed by Peter on 2026-12-19, in its own repository. Steps 1 and 2 were built on tekio #48 (open since 2026-10-25); next is landing its API half in tekio and moving the app into the new repository once it exists."
+label: feature
 depends: [94]
 release: 3.0.0
 ---
@@ -67,6 +67,42 @@ on 2026-10-04 partly because the app could not remind
    readiness through the phone's health store, where Garmin Connect can write.
    (Inferred; to confirm at kickoff.)
 
+## Progress log
+
+- 2026-10-23: Android started on tekio #48 (the API it needs, a Compose
+  scaffold with sign-in and Home, a test APK from GitHub Actions) and
+  tekio.rfcs #6 (the step list, `0096/android.md`).
+- 2026-12-19: asked for a phone app that is an exact copy of the web app, as
+  fast as possible. A Capacitor wrap was recommended again, because the web's
+  screens kept growing; Peter kept native Kotlin. Asked where the code lives,
+  he chose separate repositories: the app in its own repository, which reads
+  the API's description from tekio at a pinned commit. Moving the web app out
+  of tekio as well is [0116](0116-web-and-api-repositories.md).
+
+## Android, from here
+
+1. **Land the API half of #48 in tekio** on today's `develop`: `GET
+   /api/view/home`, the PKCE sign-in routes, an `operationId` on every route.
+   Web Home stays pixel-identical.
+2. **The app's own repository** (Peter creates it; the GitHub integration
+   cannot create repositories in the organisation): the `android/` tree from
+   #48, a workflow that fetches `packages/client/openapi.json` and
+   `bodyMap.json` from tekio at a pinned commit, generates the Kotlin client
+   and leaves a test APK. #48 then closes without merging its `android/`.
+3. **First look on a phone**: sign-in and Home, after Peter adds
+   `fyi.tekio.app://sign-in` to the Supabase redirect allow list.
+4. **Screens, in the order of daily use**: Home's sheets; Weights logging
+   (sets, holds, supersets, reordering, the finish dialog); the Planned card
+   and the week; Cardio and Mobility; Adaptations; Profile, Settings, account.
+5. **Store**: the Play developer account and its 12-tester, 14-day closed test
+   (required of new personal accounts), privacy policy, account deletion in
+   the app. Starts alongside step 4, not after it.
+6. **Health Connect** and notifications, then iOS on the same API.
+
+**The API is a public contract from step 2.** An installed app lags the API,
+so a route changes the way the schema does (`supabase/README.md`): add now,
+remove only once no released app reads it.
+
 ## Rationale
 
 | | Capacitor (recommended) | React Native / Expo | Native (Swift, Kotlin) |
@@ -100,8 +136,8 @@ existing input goes through 0085's calculator, which says how it is weighed.
 ## Unresolved questions
 
 1. ~~Capacitor or React Native?~~ Answered 2026-10-05: native apps.
-2. Where the apps' code lives: in the tekio repo, or one repo per app. To
-   decide at kickoff.
+2. ~~Where the apps' code lives?~~ Answered 2026-12-19 by Peter: separate
+   repositories, one per app.
 3. Kotlin Multiplatform for shared app logic, or two independent apps.
 4. ~~Which app first?~~ Answered 2026-10-23 by Peter: Android first, then iOS
    on the same API. Started side by side with the connector (0099).
