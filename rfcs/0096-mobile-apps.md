@@ -3,10 +3,10 @@ title: Android and iOS apps beside the web app
 authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2026-12-19
-status: planned
-status_note: "Native Kotlin confirmed by Peter on 2026-12-19, in its own repository. Steps 1 and 2 were built on tekio #48 (open since 2026-10-25); next is landing its API half in tekio and moving the app into the new repository once it exists."
+status: blocked
+status_note: "Native Kotlin confirmed by Peter on 2026-12-19, in its own repository. Waits on 0116: Peter chose to move the web app into its own repository first."
 label: feature
-depends: [94]
+depends: [94, 116]
 release: 3.0.0
 ---
 
@@ -77,7 +77,8 @@ on 2026-10-04 partly because the app could not remind
   screens kept growing; Peter kept native Kotlin. Asked where the code lives,
   he chose separate repositories: the app in its own repository, which reads
   the API's description from tekio at a pinned commit. Moving the web app out
-  of tekio as well is [0116](0116-web-and-api-repositories.md).
+  of tekio as well is [0116](0116-web-and-api-repositories.md), and Peter
+  chose to do it first: Android waits on it.
 
 ## Android, from here
 
