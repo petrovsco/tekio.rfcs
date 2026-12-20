@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-19
 last_updated: 2026-12-20
 status: in progress
-status_note: "Started 2026-12-20 on Peter's go. Step 1, the packages, is tekio #71; next the API's own Vercel project."
+status_note: "Packages and the API's Vercel project done 2026-12-20; the packages move to npm (tekio #72, waiting on the npm organisation), then the web repository."
 label: infra
 ---
 
@@ -45,6 +45,15 @@ the core has to travel to it as a versioned package.
 - 2026-12-20: step 1 on tekio #71 (v2.2.89): `scripts/pack-packages.mjs` and
   the publish workflow; the shapes the web took from `@tekio/db` moved to
   `@tekio/core`, so the web needs only core and client.
+- 2026-12-20: GitHub Packages asks for a token even to install a public
+  package, so cloud sessions could not build the web. Peter chose npm, under
+  the scope `@petrovsco` (same package names); tekio #72 (v2.2.90) also
+  emits one module per source file, because one bundled file put all of core
+  on the web's first paint (+16 kB over budget).
+- 2026-12-20: Vercel project `tekio-api` (team petrovsco-projects, build
+  `node scripts/build-api.mjs`, output `public`, Vercel Authentication off),
+  `stg-api.tekio.fyi` on develop answering, `api.tekio.fyi` on master from the
+  next release; DNS-only CNAMEs in Cloudflare.
 
 ## Proposal
 
@@ -56,15 +65,15 @@ and knip configs, and the web's tests, with their history carried over by
 `git filter-repo`.
 
 1. **Packages.** `@tekio/core` and `@tekio/client` get a build (`tsc` to
-   `.js` and `.d.ts`) and are published to GitHub Packages from tekio by a
+   `.js` and `.d.ts`) and are published to npm from tekio by a
    workflow on every version bump. The web pins their versions. Vercel reads
-   them with a read-only token in its environment.
+   them with no token.
 2. **Hosting, same origin kept.** The existing Vercel project `tekio` keeps
    `app.tekio.fyi` and `stg-app.tekio.fyi`, its cookie gate and its
    variables, and is reconnected to `tekio.web`. A new project, `tekio-api`,
    builds tekio and answers at `api.tekio.fyi` and `stg-api.tekio.fyi`
-   (Cloudflare DNS-only CNAMEs, like the others). The web project rewrites
-   `/api/*` to it, so every address in use today, the assistant connector's
+   (Cloudflare DNS-only CNAMEs, like the others). The web's middleware
+   rewrites `/api/*` to it, so every address in use today, the assistant connector's
    `/api/mcp` included, keeps working and the API needs no CORS.
 3. **Versions.** Each repository keeps its own `version`, both starting from
    tekio's number at the split. The release procedure tags both.
@@ -76,8 +85,8 @@ and knip configs, and the web's tests, with their history carried over by
    reads from the app is checked at kickoff and repointed if it moved.
 
 **Peter's steps:** create `tekio.web` and add it to the project; on tuxedo,
-the `tekio-api` Vercel project, its domains and the two DNS records; a
-GitHub Packages read token in the web project's environment.
+the `tekio-api` Vercel project, its domains and the two DNS records; the npm
+organisation `petrovsco` and the secret `NPM_TOKEN` in tekio.
 
 ## Rationale
 
@@ -94,6 +103,6 @@ Peter weighed that and chose the split.
 ## Unresolved questions
 
 None. Answered 2026-12-19: before the Android app (Peter). Recommended and
-taken unless Peter says otherwise: the core and client as GitHub Packages
-(the web needs the core's code, not only the API's description), and two
-Vercel projects joined by a rewrite.
+taken: the core and client as packages (the web needs the core's code, not
+only the API's description), on npm since 2026-12-20 (Peter), and two Vercel
+projects joined at `/api/*` by the web's middleware.
