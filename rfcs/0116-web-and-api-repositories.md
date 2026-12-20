@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-19
 last_updated: 2026-12-20
 status: in progress
-status_note: "Packages and the API's Vercel project done 2026-12-20; the packages move to npm (tekio #72, waiting on the npm organisation), then the web repository."
+status_note: "Packages on npm and the API's Vercel project done 2026-12-20; the web repository is pushed to a branch of petrovsco/tekio.web. Next: its develop branch, then the Vercel project tekio switches to it and tekio drops the web."
 label: infra
 ---
 
@@ -54,6 +54,15 @@ the core has to travel to it as a versioned package.
   `node scripts/build-api.mjs`, output `public`, Vercel Authentication off),
   `stg-api.tekio.fyi` on develop answering, `api.tekio.fyi` on master from the
   next release; DNS-only CNAMEs in Cloudflare.
+- 2026-12-20: packages on npm. `@petrovsco/tekio-core` and
+  `@petrovsco/tekio-client` 2.2.90 published by hand once (npm needs a package
+  before it can trust a workflow), then trusted publishing from
+  `publish-packages.yml` (tekio #72, v2.2.90); the workflow's first run skipped
+  the version already there.
+- 2026-12-20: step 3 started. The web, filtered out of tekio with its history,
+  reads the packages from npm under the `@tekio/*` aliases; 216 tests, build,
+  lint and the first-paint budget (293 kB) green. Pushed to `petrovsco/tekio.web`
+  on a working branch; no `develop` yet.
 
 ## Proposal
 
