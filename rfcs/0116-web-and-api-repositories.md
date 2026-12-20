@@ -2,9 +2,9 @@
 title: The web app and the API in their own repositories
 authors: [Peter Petrov]
 created: 2026-12-19
-last_updated: 2026-12-19
-status: planned
-status_note: "Peter chose on 2026-12-19 to split the web app out first, before the Android app (0096 waits on this). The answers below are the recommended ones; nothing is built yet."
+last_updated: 2026-12-20
+status: in progress
+status_note: "Started 2026-12-20 on Peter's go. Step 1, the packages, is tekio #71; next the API's own Vercel project."
 label: infra
 ---
 
@@ -38,6 +38,13 @@ the core has to travel to it as a versioned package.
 
 - Changing any screen or read.
 - Moving off Vercel or Supabase.
+
+## Progress log
+
+- 2026-12-19: tekio.web and tekio.android created (empty, public).
+- 2026-12-20: step 1 on tekio #71 (v2.2.89): `scripts/pack-packages.mjs` and
+  the publish workflow; the shapes the web took from `@tekio/db` moved to
+  `@tekio/core`, so the web needs only core and client.
 
 ## Proposal
 
