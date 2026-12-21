@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-19
 last_updated: 2026-12-21
 status: in progress
-status_note: "Direction changed 2026-12-21 (Peter): the business logic lives in a tekio.api repository and every client uses it through the API, so the npm packages become unnecessary. The web repository and the API's Vercel project stand; the repository question is open."
+status_note: "Direction changed 2026-12-21 (Peter): the business logic lives in a tekio.api repository and every client uses it through the API, so the npm packages become unnecessary. The web repository and the API's Vercel project stand; `petrovsco/tekio` is renamed to tekio.api, still TypeScript."
 label: infra
 ---
 
@@ -74,6 +74,10 @@ the core has to travel to it as a versioned package.
   stops. Open: whether `tekio.api` is the current `tekio` repository renamed
   (history, issues, workflows, secrets and the `tekio-api` Vercel link carried
   over) or a new repository.
+- 2026-12-21: answered on a card: `petrovsco/tekio` is renamed to
+  `tekio.api`. Its language stays TypeScript (Hono), as 0094 decided; Rust was
+  raised and set aside, to be considered later only for a measured hot spot
+  (Peter agreed).
 
 ## Proposal
 
@@ -122,9 +126,7 @@ Peter weighed that and chose the split.
 
 ## Unresolved questions
 
-1. `tekio.api`: rename `petrovsco/tekio`, or a new repository? (asked 2026-12-21)
-
-Earlier ones answered. Answered 2026-12-19: before the Android app (Peter). Recommended and
+None. 2026-12-21: `tekio.api` is `petrovsco/tekio` renamed (Peter). Answered 2026-12-19: before the Android app (Peter). Recommended and
 taken: the core and client as packages (the web needs the core's code, not
 only the API's description), on npm since 2026-12-20 (Peter), and two Vercel
 projects joined at `/api/*` by the web's middleware.
