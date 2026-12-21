@@ -97,7 +97,7 @@ apps, the agent connector, the paid tier — needs to know who is asking.
   them.
 - A Garmin connection per user. The sync still runs as one account's scripts;
   connecting your own tracker is paid-tier work
-  ([0097](0097-free-and-paid-tiers.md)).
+  ([0097](done/0097-free-and-paid-tiers.md)).
 - The Admin role gate ([0090](done/0090-admin-out-mobility-in.md)). It needs
   accounts but is its own brief.
 - The API in front of the database ([0094](done/0094-one-api-shared-core.md)). It

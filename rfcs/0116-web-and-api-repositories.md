@@ -2,9 +2,9 @@
 title: The web app and the API in their own repositories
 authors: [Peter Petrov]
 created: 2026-12-19
-last_updated: 2026-12-20
+last_updated: 2026-12-21
 status: in progress
-status_note: "Packages on npm and the API's Vercel project done 2026-12-20; the web repository is pushed to a branch of petrovsco/tekio.web. Next: its develop branch, then the Vercel project tekio switches to it and tekio drops the web."
+status_note: "Direction changed 2026-12-21 (Peter): the business logic lives in a tekio.api repository and every client uses it through the API, so the npm packages become unnecessary. The web repository and the API's Vercel project stand; the repository question is open."
 label: infra
 ---
 
@@ -64,6 +64,17 @@ the core has to travel to it as a versioned package.
   lint and the first-paint budget (293 kB) green. Pushed to `petrovsco/tekio.web`
   on a working branch; no `develop` yet.
 
+- 2026-12-21: direction changed (Peter). A repository `tekio.api` holds the business
+  logic, and every client (web, Android) uses it centrally through the API, which
+  makes the npm packages unnecessary. That means the API answers views, not
+  rows: the web stops computing reads from `@tekio/core` and draws what the API
+  computed (the Home view of 0096's step 1 is the model), and each client
+  generates its typed client from the API's `openapi.json`. The packages at
+  2.2.90 stay as a bridge until the web no longer imports them, then publishing
+  stops. Open: whether `tekio.api` is the current `tekio` repository renamed
+  (history, issues, workflows, secrets and the `tekio-api` Vercel link carried
+  over) or a new repository.
+
 ## Proposal
 
 **tekio stays the backend repository**: `packages/` (core, db, api, client),
@@ -111,7 +122,9 @@ Peter weighed that and chose the split.
 
 ## Unresolved questions
 
-None. Answered 2026-12-19: before the Android app (Peter). Recommended and
+1. `tekio.api`: rename `petrovsco/tekio`, or a new repository? (asked 2026-12-21)
+
+Earlier ones answered. Answered 2026-12-19: before the Android app (Peter). Recommended and
 taken: the core and client as packages (the web needs the core's code, not
 only the API's description), on npm since 2026-12-20 (Peter), and two Vercel
 projects joined at `/api/*` by the web's middleware.

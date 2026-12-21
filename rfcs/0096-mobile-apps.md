@@ -2,7 +2,7 @@
 title: Android and iOS apps beside the web app
 authors: [Peter Petrov]
 created: 2026-10-04
-last_updated: 2026-12-19
+last_updated: 2026-12-21
 status: blocked
 status_note: "Native Kotlin confirmed by Peter on 2026-12-19, in its own repository. Waits on 0116: Peter chose to move the web app into its own repository first."
 label: feature
@@ -61,7 +61,7 @@ on 2026-10-04 partly because the app could not remind
    Apple and Google (0003).
 3. **Store requirements**, checked at kickoff: in-app account deletion (App Store
    guideline 5.1.1(v)), a privacy policy and the health-data declarations on both
-   stores, and in-app purchase for digital subscriptions (0097).
+   stores. No in-app purchase: there is no paid tier (0097 discarded 2026-12-21).
 4. **Garmin** for other users needs Garmin's own developer programme rather than
    the owner's login that the syncs use today; until then Garmin users reach
    readiness through the phone's health store, where Garmin Connect can write.

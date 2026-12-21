@@ -2,13 +2,17 @@
 title: Agent access — the user's own assistant first, an in-app agent on the same tools
 authors: [Peter Petrov]
 created: 2026-10-04
-last_updated: 2026-10-23
+last_updated: 2026-12-21
 status: backlog
-status_note: "Order decided 2026-10-05 by Peter: outside first, as a remote MCP connector on the API, then the in-app agent on the same tools. The API (0094) is done since 2026-10-23, so nothing outside this RFC blocks it."
+status_note: "Order decided 2026-10-05 by Peter: outside first, as a remote MCP connector on the API, then the in-app agent on the same tools. The API (0094) is done since 2026-10-23, so nothing outside this RFC blocks it. 2026-12-21: the in-app agent is dropped (Peter): agents connect only from the user's own assistant profile, and nothing is paid."
 label: backlog
 depends: [94]
 release: 3.0.0
 ---
+
+## Progress log
+
+- 2026-12-21: Peter dropped the in-app agent and the paid tier. Agents connect from the user's own assistant profile, never inside the app. The in-app parts below are history; their acceptance box no longer applies.
 
 # RFC 0099: Agent access — the user's own assistant first, an in-app agent on the same tools
 

@@ -35,7 +35,7 @@ unchanged.
 
 - One Terms page, reachable from Profile in one tap, in the app's voice.
 - Every rule the plan has already decided is stated, not invented: the free and
-  paid line ([0097](0097-free-and-paid-tiers.md)), the code licence (Apache 2.0,
+  paid line ([0097](done/0097-free-and-paid-tiers.md)), the code licence (Apache 2.0,
   decided 2026-10-20), error reports that carry no personal data
   ([0103](0103-error-reports-to-agent-fixes.md)), export of the user's data.
 - A health disclaimer a person reads before they act on a readiness word.

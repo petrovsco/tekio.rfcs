@@ -20,6 +20,8 @@ leans on there being one user; R3 says where a paid tier stands.
 Amended 2026-10-05: the purpose gains its premise, which the landing site's
 opening film also says (RFC 0084).
 Amended 2026-10-21: Settings split out of Profile; both are Exempt.
+Amended 2026-12-21: no paid tier. Every feature is free, and an agent works
+from the user's own assistant, never inside the app (RFCs 0097, 0099).
 
 ---
 
@@ -104,9 +106,9 @@ load — a shelf without an expiry is just a slower way of keeping everything.
 editing this ledger and flipping existing config. Building new machinery to
 *manage* the feature set (tier fields, admin panels for section categories) is
 forbidden — that is solving feature bloat by adding features.
-A paid tier is packaging, not a shelf: what sits behind it is still Core or
-Fold here, and nothing shelved is kept alive by moving it there. Its line is
-drawn in [rfcs/0097-free-and-paid-tiers.md](rfcs/0097-free-and-paid-tiers.md).
+There is no paid tier: every surface here is free, and nothing shelved is
+kept alive by moving it behind a payment. Why it was dropped:
+[rfcs/done/0097-free-and-paid-tiers.md](rfcs/done/0097-free-and-paid-tiers.md).
 
 **R4 — Every roadmap brief answers the checklist in §4** before it becomes code.
 
