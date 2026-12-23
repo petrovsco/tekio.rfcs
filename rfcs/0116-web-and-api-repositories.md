@@ -2,9 +2,9 @@
 title: The web app and the API in their own repositories
 authors: [Peter Petrov]
 created: 2026-12-19
-last_updated: 2026-12-21
+last_updated: 2026-12-23
 status: in progress
-status_note: "Direction changed 2026-12-21 (Peter): the business logic lives in a tekio.api repository and every client uses it through the API, so the npm packages become unnecessary. The web repository and the API's Vercel project stand; `petrovsco/tekio` is renamed to tekio.api, still TypeScript."
+status_note: "The split is done: web in petrovsco/tekio.web (Vercel tekio, stg-app since 2026-12-20), backend in petrovsco/tekio.api (tekio renamed, web removed by #74, v2.2.93). Left: the web draws views the API computes, then the npm packages stop (Peter: keep publishing until then)."
 label: infra
 ---
 
@@ -78,6 +78,15 @@ the core has to travel to it as a versioned package.
   `tekio.api`. Its language stays TypeScript (Hono), as 0094 decided; Rust was
   raised and set aside, to be considered later only for a measured hot spot
   (Peter agreed).
+- 2026-12-21: Vercel `tekio` linked to `tekio.web`; it made `develop` the
+  production branch (no `master` there yet), so production-domain auto-assign
+  was turned off (Peter) and `app.tekio.fyi` stays on its 2026-10-06 deployment
+  until the release promotes one by hand. `stg-app` follows `develop`;
+  `/api/openapi.json` answers through the rewrite. npm trust moved to
+  `petrovsco/tekio.api`.
+- 2026-12-23: step 4 done. tekio.api #74 (v2.2.93) removes the web; the API's
+  tests live in `test/` (179). Peter chose to keep publishing the packages
+  until the web stops importing them; 2.2.93 published from the renamed repo.
 
 ## Proposal
 
