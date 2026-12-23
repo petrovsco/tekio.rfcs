@@ -4,9 +4,9 @@ authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2026-12-23
 status: blocked
-status_note: "Native Kotlin in petrovsco/tekio.android (Peter, 2026-12-19). The repository split (0116) is done 2026-12-23; the app waits for the views it draws (0117), Home first."
+status_note: "Native Kotlin in petrovsco/tekio.android (Peter, 2026-12-19). The repository split (0116) is done 2026-12-23; the app waits for the views it draws (0118), Home first."
 label: feature
-depends: [117]
+depends: [118]
 release: 3.0.0
 ---
 

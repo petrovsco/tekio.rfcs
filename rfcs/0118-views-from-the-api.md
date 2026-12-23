@@ -10,7 +10,7 @@ depends: [116]
 release: 3.0.0
 ---
 
-# RFC 0117: Clients draw the views the API computes
+# RFC 0118: Clients draw the views the API computes
 
 ## Progress log
 

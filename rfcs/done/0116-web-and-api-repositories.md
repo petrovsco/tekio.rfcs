@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-19
 last_updated: 2026-12-23
 status: done
-status_note: "Done 2026-12-23: web in petrovsco/tekio.web, backend in petrovsco/tekio.api (tekio renamed; web removed by #74, v2.2.93). The web drawing views instead of computing, and the end of the npm packages, continue in RFC 0117."
+status_note: "Done 2026-12-23: web in petrovsco/tekio.web, backend in petrovsco/tekio.api (tekio renamed; web removed by #74, v2.2.93). The web drawing views instead of computing, and the end of the npm packages, continue in RFC 0118."
 label: infra
 ---
 
