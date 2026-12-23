@@ -2,9 +2,9 @@
 title: Fill a lift's sets from another past session
 authors: [Peter Petrov]
 created: 2026-12-22
-last_updated: 2026-12-22
+last_updated: 2026-12-23
 status: in progress
-status_note: built on a tekio.web branch as v2.2.91; waits on Peter's pick between chips and a list, then the merge.
+status_note: on tekio.web develop as v2.2.91 (PR #1), chips picked by Peter; waits on his check on staging.
 label: feature
 ---
 
@@ -66,16 +66,16 @@ Hypertrophy, and picking the other kind would change nothing.
 
 **Chips or a list.** Chips take one tap and two rows of the form. The list
 behind "Change" keeps the form as short as it was and shows every session's
-sets before the choice, at two taps.
+sets before the choice, at two taps. Peter picked the chips on 2026-12-23.
 
 ## Acceptance
 
-- [ ] Picking an exercise still fills the last session's sets.
-- [ ] Each choice fills that session's sets and shows its date.
-- [ ] The choice is gone once a set is ticked.
-- [ ] A planned lift can move to a past session and back to its plan.
+- [x] Picking an exercise still fills the last session's sets.
+- [x] Each choice fills that session's sets and shows its date.
+- [x] The choice is gone once a set is ticked.
+- [x] A planned lift can move to a past session and back to its plan.
 - [ ] Peter has checked it on staging.
 
 ## Unresolved questions
 
-- Chips or a list: Peter's pick.
+None.
