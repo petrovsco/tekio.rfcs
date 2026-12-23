@@ -3,8 +3,8 @@ title: The web app and the API in their own repositories
 authors: [Peter Petrov]
 created: 2026-12-19
 last_updated: 2026-12-23
-status: in progress
-status_note: "The split is done: web in petrovsco/tekio.web (Vercel tekio, stg-app since 2026-12-20), backend in petrovsco/tekio.api (tekio renamed, web removed by #74, v2.2.93). Left: the web draws views the API computes, then the npm packages stop (Peter: keep publishing until then)."
+status: done
+status_note: "Done 2026-12-23: web in petrovsco/tekio.web, backend in petrovsco/tekio.api (tekio renamed; web removed by #74, v2.2.93). The web drawing views instead of computing, and the end of the npm packages, continue in RFC 0117."
 label: infra
 ---
 
@@ -129,9 +129,9 @@ Peter weighed that and chose the split.
 
 ## Acceptance
 
-- [ ] The API deploys from its own repository with every test green
-- [ ] The web app deploys from its own repository against a published client
-- [ ] The release procedure in tekio's CLAUDE.md covers both
+- [x] The API deploys from its own repository with every test green
+- [x] The web app deploys from its own repository against a published client
+- [x] The release procedure in tekio's CLAUDE.md covers both
 
 ## Unresolved questions
 

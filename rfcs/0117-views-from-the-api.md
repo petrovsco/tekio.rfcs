@@ -1,0 +1,95 @@
+---
+title: Clients draw the views the API computes
+authors: [Peter Petrov]
+created: 2026-12-23
+last_updated: 2026-12-23
+status: in progress
+status_note: "Started 2026-12-23 after the repository split (0116). Step 1, the Home view in the API, is being built from the groundwork in tekio.api #48."
+label: infra
+depends: [116]
+release: 3.0.0
+---
+
+# RFC 0117: Clients draw the views the API computes
+
+## Progress log
+
+- 2026-12-23: opened. Direction from 0116 (2026-12-21): the business logic
+  lives in tekio.api and every client uses it through the API, which makes the
+  npm packages unnecessary. Packages keep publishing until the last step
+  (decided on a card the same day).
+
+## Summary
+
+Today the web downloads rows (`GET /api/start`) and computes Home,
+Adaptations and Readiness in the browser with `@tekio/core`. This RFC moves
+each screen to a **view**: an answer the API computes, shaped for drawing, with
+the words, numbers and colours a client shows. The web, and later the Android
+app, draw it and compute nothing that claims meaning. When the last screen
+moves, the web generates its types from `openapi.json` and stops importing the
+packages, and publishing stops.
+
+## Motivation
+
+- One home for the rules. A read computed in two clients will disagree with
+  itself the first time one is updated and the other is not; the native Android
+  app (0096) cannot import TypeScript at all.
+- The packages, their npm trust, logins and version pins exist only because
+  the web computes. They go when it stops.
+
+## Goals
+
+- Each read screen draws from one API view; the web holds no read logic.
+- The Android app uses the same views with no logic of its own.
+- No visible change on any screen: each step is pixel-compared before and after.
+
+## Non-Goals
+
+- New features or changed reads. A number moves server-side unchanged.
+- Offline use. A view needs the network, as the rows already do.
+- Removing capture-side checks from the web entirely: a form may keep an
+  instant check for typing, mirrored from the API's, with the API's 400 as the
+  last word.
+
+## Proposal
+
+Views live in `@tekio/core` (pure functions over the read rows), are served by
+`packages/api` under `GET /api/view/<screen>?date=…`, are described field by
+field in the OpenAPI document, and are tested there.
+
+1. **Home.** `homeView` (body map zones and fills, the gauges, the readiness
+   words, the adaptations line), `words.ts` and `bodyMap.json`, ported from
+   tekio.api #48 (built for Android, pixel-identical on the web then).
+   `GET /api/view/home`. The web's Home draws it.
+2. **Adaptations** and its sheets.
+3. **Readiness** card and its history.
+4. **Weights, Cardio, Mobility screens**: what they show beside the forms
+   (last time, PRs, plan chips) becomes view fields; set validation's instant
+   check is copied into the web as UI code.
+5. **Types and packages.** The web generates its client types from
+   `openapi.json` at a pinned API version, copies its few display helpers
+   (dates, set formatting) as its own code, drops both packages; tekio.api
+   stops publishing and deprecates them on npm.
+
+After a write the web asks for the view again. The cost, accepted on
+2026-12-21: a change shows after the server's answer, not instantly.
+
+## Rationale
+
+- Rows plus shared code (today) keeps screens instant but needs a TypeScript
+  client; native Kotlin rules it out.
+- A view per screen rather than one large view: each screen loads what it
+  draws, and steps ship one at a time.
+
+## Acceptance
+
+- [ ] Home draws from `GET /api/view/home`, pixel-identical to before
+- [ ] Adaptations draws from its view
+- [ ] Readiness draws from its view
+- [ ] The capture screens take their read-only figures from views
+- [ ] tekio.web imports neither `@tekio/core` nor `@tekio/client`
+- [ ] Publishing stopped and both packages deprecated on npm
+
+## Unresolved questions
+
+None.
