@@ -2,11 +2,11 @@
 title: Android and iOS apps beside the web app
 authors: [Peter Petrov]
 created: 2026-10-04
-last_updated: 2026-12-23
-status: blocked
-status_note: "Native Kotlin in petrovsco/tekio.android (Peter, 2026-12-19). The repository split (0116) is done 2026-12-23; the app waits for the views it draws (0118), Home first."
+last_updated: 2026-12-30
+status: in progress
+status_note: "Android, in petrovsco/tekio.android: the repository, the sign-in and Home are written on a branch. The app can only be signed in to once our own sign-in (0119) is switched on; until then a test build shows sample data."
 label: feature
-depends: [118]
+depends: [118, 119]
 release: 3.0.0
 ---
 
@@ -79,19 +79,23 @@ on 2026-10-04 partly because the app could not remind
   the API's description from tekio at a pinned commit. Moving the web app out
   of tekio as well is [0116](done/0116-web-and-api-repositories.md), and Peter
   chose to do it first: Android waits on it.
+- 2026-12-30: every web screen draws the API's views ([0118](0118-views-from-the-api.md)),
+  so the app has a view for each screen it will copy. Step 1 is written on a
+  branch of `tekio.android`: the client generated from the API's description at a
+  pinned commit, the sign-in with an emailed code (RFC 0119),
+  Home inside the web's bottom bar and menu, and a build in GitHub Actions that
+  leaves a test APK and a picture of every screen. The emailed link and its PKCE
+  routes from tekio.api #48 are dropped, so nothing is added to the Supabase
+  redirect list. Peter means to publish in Google Play in January 2027.
 
 ## Android, from here
 
-1. **Land the API half of #48 in tekio** on today's `develop`: `GET
-   /api/view/home`, the PKCE sign-in routes, an `operationId` on every route.
-   Web Home stays pixel-identical.
-2. **The app's own repository** (Peter creates it; the GitHub integration
-   cannot create repositories in the organisation): the `android/` tree from
-   #48, a workflow that fetches `packages/client/openapi.json` and
-   `bodyMap.json` from tekio at a pinned commit, generates the Kotlin client
-   and leaves a test APK. #48 then closes without merging its `android/`.
-3. **First look on a phone**: sign-in and Home, after Peter adds
-   `fyi.tekio.app://sign-in` to the Supabase redirect allow list.
+1. **The views** each screen draws: done with [0118](0118-views-from-the-api.md).
+2. **The app's own repository**: the `android/` tree of tekio.api #48, the
+   client generated from `openapi.json` at a pinned commit, and a workflow that
+   leaves a test APK. #48 then closes without merging.
+3. **First look on a phone**: Home with sample data from a test build, then
+   signed in, once 0119 is switched on for staging.
 4. **Screens, in the order of daily use**: Home's sheets; Weights logging
    (sets, holds, supersets, reordering, the finish dialog); the Planned card
    and the week; Cardio and Mobility; Adaptations; Profile, Settings, account.
