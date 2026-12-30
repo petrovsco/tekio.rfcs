@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-30
 last_updated: 2026-12-30
 status: in progress
-status_note: "Step 1 (codes, sessions, attack tests) is tekio.api PR 82, reviewed a second time and corrected. It stays switched off until the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last."
+status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last."
 label: infra
 release: 3.0.0
 ---
@@ -175,7 +175,8 @@ taken back.
 In this order, on staging first. Each step is done by hand, because none of the
 values may stand in a public repository.
 
-1. The migration, then a password for `signin_service`.
+1. The migration (done on 2026-12-30, version `20261230162950`), then a password
+   for `signin_service`.
 2. **The accounts that exist already**: a row in `signin.account` under the id
    their history is filed under, and their address in `signin.account_email`.
    Without it the first code to that address opens a new, empty account, and the
@@ -186,8 +187,8 @@ values may stand in a public repository.
 6. The Worker's secrets and settings, then `SIGN_IN` on.
 7. The web screen (step 2 of the work, tekio.web PR 11) is merged only now: it
    knows no other sign-in, so before this it would lock everybody out of
-   staging. First its `@tekio/client` is raised to the version published with
-   the sign-in's routes.
+   staging. Its `@tekio/client` is already the version with the sign-in's
+   routes.
 
 ### What needs Peter's word, each on its own
 
