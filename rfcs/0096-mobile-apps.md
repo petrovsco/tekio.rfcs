@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2026-12-30
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: the repository, the sign-in, Home with everything logged from its sheets and the whole of Weights, the plan and the week included, are written on a branch; Cardio is next. The app can only be signed in to once our own sign-in (0119) is switched on; until then a test build shows sample data."
+status_note: "Android, in petrovsco/tekio.android: every screen of the web app is written on a branch (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Left for the store: a privacy policy, account deletion in the app and the 12-tester, 14-day test."
 label: feature
 depends: [118, 119]
 release: 3.0.0
@@ -91,6 +91,13 @@ on 2026-10-04 partly because the app could not remind
   corrected from them (sauna, cold, sleep, morning HRV, the check-in, weight,
   blood, and a muscle's sets). Each was drawn beside the web on the same
   invented rows and looks the same.
+
+- 2026-12-30, later: Weights whole, Cardio, Mobility, Adaptations, Profile and
+  Settings followed on the same branch (v2.2.113 to v2.2.117), each compared with
+  the web's own pictures on the same invented rows. Three differences are kept
+  on purpose: the import reads the clipboard itself, because a year of entries is
+  no text to paste into a field; an export too large for Android's clipboard asks
+  for a later date; and a plan cannot be saved before it has a target.
 
 ## Android, from here
 
