@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-30
 last_updated: 2026-12-30
 status: in progress
-status_note: "Step 1 is built and tested on a branch of tekio.api: codes, sessions and the attack tests. It is switched off until its migration, its keys and Brevo are set up. The web screen is next."
+status_note: "Step 1 (codes, sessions, attack tests) is tekio.api PR 82, reviewed a second time and corrected. It stays switched off until the steps under 'Switching it on'. The web screen is being built."
 label: infra
 release: 3.0.0
 ---
@@ -87,7 +87,12 @@ is a Worker secret only. Staging and production share it, because they share the
 project. It never reaches CI, a log or a client.
 
 The first account keeps its rows: its account id *is* the existing user id, so
-the `app_metadata` claim of 0003 is no longer needed for it.
+the `app_metadata` claim of 0003 is no longer needed for it. That row is written
+by hand before the sign-in is switched on (see *Switching it on*).
+
+Rotating the key in also means that Supabase Auth signs its own tokens with it.
+So the API knows its tokens by the maker's name in them (`iss`) as well as by the
+signature, and sends every other token to Supabase Auth to accept, as today.
 
 ### The sign-in's own tables
 
@@ -160,12 +165,40 @@ new session, so neither repository has to land first.
 **Not open to the public before step 3**: until then a stolen account cannot be
 taken back.
 
+### Switching it on
+
+In this order, on staging first. Each step is done by hand, because none of the
+values may stand in a public repository.
+
+1. The migration, then a password for `signin_service`.
+2. **The accounts that exist already**: a row in `signin.account` under the id
+   their history is filed under, and their address in `signin.account_email`.
+   Without it the first code to that address opens a new, empty account, and the
+   history seems gone.
+3. Hyperdrive to the database as `signin_service`, with query caching off.
+4. The ES256 key, imported and rotated in. The old secret is not revoked.
+5. Brevo: `tekio.fyi` proven as a sender (SPF, DKIM, DMARC), and an API key.
+6. The Worker's secrets and settings, then `SIGN_IN` on.
+7. The web screen (step 2 of the work) is merged only now: it knows no other
+   sign-in, so before this it would lock everybody out of staging.
+
 ### What needs Peter's word, each on its own
 
 - The migration that creates the schema and the role (additive, but on the
   database production uses).
 - Importing and rotating in the signing key.
 - Every merge to `develop`, and the release.
+
+### Accepted, and worth knowing
+
+- **Twenty codes a day to one address** from devices that never signed in to it.
+  A stranger can use them up, and then the owner cannot sign in on a *new*
+  device until the next day. Devices that signed in before are not held back. A
+  check for people (Turnstile) past the limit is the cure, if it ever happens.
+- **300 emails a day in all** on Brevo's free plan. A stranger with many networks
+  could use them up, and then no code goes out to anybody.
+- **A code can be talked out of a person.** The email says never to give it
+  away; a passkey (step 4) is the way in that a false page cannot take.
 
 ## Rationale
 
