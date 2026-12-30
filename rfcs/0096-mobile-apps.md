@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2026-12-30
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: the repository, the sign-in and Home are written on a branch. The app can only be signed in to once our own sign-in (0119) is switched on; until then a test build shows sample data."
+status_note: "Android, in petrovsco/tekio.android: the repository, the sign-in and Home with everything logged from its sheets are written on a branch; Weights is next. The app can only be signed in to once our own sign-in (0119) is switched on; until then a test build shows sample data."
 label: feature
 depends: [118, 119]
 release: 3.0.0
@@ -87,6 +87,10 @@ on 2026-10-04 partly because the app could not remind
   leaves a test APK and a picture of every screen. The emailed link and its PKCE
   routes from tekio.api #48 are dropped, so nothing is added to the Supabase
   redirect list. Peter means to publish in Google Play in January 2027.
+- 2026-12-30: Home's sheets are written too: the reads, and what is logged and
+  corrected from them (sauna, cold, sleep, morning HRV, the check-in, weight,
+  blood, and a muscle's sets). Each was drawn beside the web on the same
+  invented rows and looks the same.
 
 ## Android, from here
 
