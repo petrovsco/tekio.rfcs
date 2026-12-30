@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-30
 last_updated: 2026-12-30
 status: in progress
-status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. Step 3 has begun with tekio.api PR 87; 'Is it you?' is next and not started."
+status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. Step 3 is written and waits to be merged: tekio.api PR 87 (a new account's first Home), tekio.api PR 89 ('Is it you?', a new email, 'It was not me', deleting the account; its migration is a file and is not applied) and tekio.web PR 16, a draft on top of PR 11. Next is step 4, passkeys on the web, not started."
 label: infra
 release: 3.0.0
 ---
@@ -104,8 +104,10 @@ account need real transactions and locks. At Cloudflare that is Hyperdrive with
 **query caching off**: a cached session lookup would keep an ended session alive.
 
 Deleting an account must also delete the person's rows in the app's tables. One
-function owned by the schema's owner does it, takes only an account id whose
-deletion was just proven, and is the single exception to the role's fence.
+function owned by the schema's owner does it, and is the single exception to the
+role's fence. It takes a session, not an account, and looks up by itself whether
+that session proved in the last 10 minutes that it is the person. It deletes from
+every table in `public` with a `user_id`, so a table added later is covered.
 
 ### What differs from the handover
 
@@ -114,6 +116,7 @@ deletion was just proven, and is the single exception to the role's fence.
 | A different passkey domain for testing | One, for staging and production | Both use one database and the same accounts, so a passkey must open both |
 | Turnstile past the limits | Left out at first; the limits stay | One less third party. Add it if the limits are hit by strangers |
 | Two keys outside the database, HMAC and encryption | HMAC and the database signing key | Public keys are not encrypted; the signing key is explained above |
+| An "It was not me" link cancels the later links | It takes the later changes back too | Otherwise an owner who pressed the link about the new device first would lose the one that brings the address back |
 | A page at `/auth/` | `/api/auth/v1/` | The web Worker already forwards `/api/` |
 
 ### What happens to the assistant connector (0099)
@@ -154,8 +157,8 @@ new session, so neither repository has to land first.
    new account files an error report. The reads take the defaults instead
    (tekio.api PR 87). Then
    **"Is it you?"**, the emails about changes, "It was not me", changing the
-   email, and deleting the account, with a public page that starts the deletion
-   for Google Play's form.
+   email, and deleting the account, with a public page about it for Google
+   Play's form (tekio.api PR 89, tekio.web PR 16).
 4. **Passkeys on the web**, then the API's half for Android: `assetlinks.json`
    on the passkey domain and the app's signing-key origins, Google Play's
    included.
@@ -176,8 +179,9 @@ taken back.
 In this order, on staging first. Each step is done by hand, because none of the
 values may stand in a public repository.
 
-1. The migration (done on 2026-12-30, version `20261230162950`), then a password
-   for `signin_service`.
+1. The migration (done on 2026-12-30, version `20261230162950`), the second one
+   from tekio.api PR 89 (waits for Peter's word), then a password for
+   `signin_service`.
 2. **The accounts that exist already**: a row in `signin.account` under the id
    their history is filed under, and their address in `signin.account_email`.
    Without it the first code to that address opens a new, empty account, and the
@@ -188,13 +192,16 @@ values may stand in a public repository.
 6. The Worker's secrets and settings, then `SIGN_IN` on.
 7. The web screen (step 2 of the work, tekio.web PR 11) is merged only now: it
    knows no other sign-in, so before this it would lock everybody out of
-   staging. Its `@tekio/client` is already the version with the sign-in's
-   routes.
+   staging. PR 16, on top of it, follows once PR 89 is merged.
+
+Before the app is in Google Play: `/delete-account` has to open without the
+password gate, and it has to say for how long the email service keeps a record of
+what it sent.
 
 ### What needs Peter's word, each on its own
 
-- The migration that creates the schema and the role (additive, but on the
-  database production uses).
+- Each migration (additive, but on the database production uses): the first was
+  applied on Peter's word, the second waits for it.
 - Importing and rotating in the signing key.
 - Every merge to `develop`, and the release.
 
@@ -228,8 +235,10 @@ values may stand in a public repository.
 - [ ] A session ended on one device is refused on its next request there
 - [ ] Changing the email, adding a passkey and deleting the account are refused
       without a proof from the last 10 minutes
-- [ ] "It was not me" takes back a changed email and ends every session
-- [ ] A deleted account leaves no row in any table
+- [x] "It was not me" takes back a changed email and ends every session (attack
+      tests, tekio.api PR 89)
+- [x] A deleted account leaves no row in any table (the same tests, and once on a
+      copy of the whole schema with invented rows)
 - [ ] A passkey made on the web signs in on Android, on a real phone
 - [ ] The API refuses to start with a missing, short or repeated key
 - [ ] No Supabase login is needed anywhere, and new ones cannot be made
