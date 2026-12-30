@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-30
 last_updated: 2026-12-30
 status: in progress
-status_note: "Step 1 (codes, sessions, attack tests) is tekio.api PR 82, reviewed a second time and corrected. It stays switched off until the steps under 'Switching it on'. The web screen is being built."
+status_note: "Step 1 (codes, sessions, attack tests) is tekio.api PR 82, reviewed a second time and corrected. It stays switched off until the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last."
 label: infra
 release: 3.0.0
 ---
@@ -148,7 +148,11 @@ new session, so neither repository has to land first.
    handover's section 10 against a real PostgreSQL.
 2. **The web sign-in screen**: email, then the code. `@supabase/auth-js` and the
    token in `localStorage` leave the app. *My account* lists the devices.
-3. **"Is it you?"**, the emails about changes, "It was not me", changing the
+3. **A new account's first Home.** The app asks for Home's view beside the start
+   that writes the account's profile, so on the very first opening the view
+   finds no profile and answers 500. The app asks again and shows Home, but every
+   new account files an error report. The reads take the defaults instead. Then
+   **"Is it you?"**, the emails about changes, "It was not me", changing the
    email, and deleting the account, with a public page that starts the deletion
    for Google Play's form.
 4. **Passkeys on the web**, then the API's half for Android: `assetlinks.json`
@@ -160,7 +164,8 @@ new session, so neither repository has to land first.
 6. **The store reviewer's way in**: one address from the settings with a fixed
    code, never fresh, absent without the setting.
 7. **Sweep.** The Supabase path leaves the API, sign-ups in Supabase Auth are
-   switched off, and 0003's lock runs at the release.
+   switched off, and 0003's lock runs at the release. The two Supabase values
+   leave the web Worker's build settings.
 
 **Not open to the public before step 3**: until then a stolen account cannot be
 taken back.
@@ -179,8 +184,10 @@ values may stand in a public repository.
 4. The ES256 key, imported and rotated in. The old secret is not revoked.
 5. Brevo: `tekio.fyi` proven as a sender (SPF, DKIM, DMARC), and an API key.
 6. The Worker's secrets and settings, then `SIGN_IN` on.
-7. The web screen (step 2 of the work) is merged only now: it knows no other
-   sign-in, so before this it would lock everybody out of staging.
+7. The web screen (step 2 of the work, tekio.web PR 11) is merged only now: it
+   knows no other sign-in, so before this it would lock everybody out of
+   staging. First its `@tekio/client` is raised to the version published with
+   the sign-in's routes.
 
 ### What needs Peter's word, each on its own
 
