@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2026-12-30
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: the repository, the sign-in and Home with everything logged from its sheets are written on a branch; Weights is next. The app can only be signed in to once our own sign-in (0119) is switched on; until then a test build shows sample data."
+status_note: "Android, in petrovsco/tekio.android: the repository, the sign-in, Home with everything logged from its sheets and the whole of Weights, the plan and the week included, are written on a branch; Cardio is next. The app can only be signed in to once our own sign-in (0119) is switched on; until then a test build shows sample data."
 label: feature
 depends: [118, 119]
 release: 3.0.0
