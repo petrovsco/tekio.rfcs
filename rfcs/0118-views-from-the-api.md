@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-23
 last_updated: 2026-12-30
 status: in progress
-status_note: "Every screen draws the views the API computes. Left: step 5, where the web takes its types from openapi.json and drops the npm packages, and publishing stops."
+status_note: "The web draws only what the API computes and uses neither npm package; publishing has stopped. Left: marking both packages deprecated on npm, which needs Peter's npm login."
 label: infra
 depends: [116]
 release: 3.0.0
@@ -70,6 +70,14 @@ release: 3.0.0
   donation note, the readiness gauge's normal band and the note beside a typed
   heart rate. The tests of the coverage read and the classification, which
   stood only in the web, moved beside the code they test.
+- 2026-12-30: the web dropped both packages in tekio.web #17 (v2.2.106).
+  `npm run api:types` writes its types and the body map's figure from tekio.api
+  at the commit that `tekioApi` in its `package.json` names; dates, set
+  formatting and the form's instant check are its own code. The first load is
+  295.92 kB, from 305.36 kB before. The screens compared before and after, on
+  invented rows, are the same.
+- 2026-12-30: tekio.api #91 (v2.2.107) removed the publish workflow and the
+  pack script. 2.2.106 is the last version of both packages on npm.
 
 ## Summary
 
@@ -139,7 +147,7 @@ After a write the web asks for the view again. The cost, accepted on
 - [x] Adaptations draws from its view
 - [x] Readiness draws from its view
 - [x] The capture screens take their read-only figures from views
-- [ ] tekio.web imports neither `@tekio/core` nor `@tekio/client`
+- [x] tekio.web imports neither `@tekio/core` nor `@tekio/client`
 - [ ] Publishing stopped and both packages deprecated on npm
 
 ## Unresolved questions
