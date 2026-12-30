@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-23
 last_updated: 2026-12-30
 status: in progress
-status_note: "Step 1: the API serves the Home view (tekio.api #76) and the web draws it from the API (tekio.web #7, waiting to merge). Home's sheets still compute in the browser until steps 2 and 3."
+status_note: "Step 1 done (Home, tekio.web #7). Step 2: the API serves the Adaptations view (tekio.api #80); the web drawing it is tekio.web #8, waiting to merge. The sheets still compute in the browser."
 label: infra
 depends: [116]
 release: 3.0.0
@@ -24,6 +24,12 @@ release: 3.0.0
   again whenever a row it reads changes (tekio.web #7, v2.2.98), and is
   pixel-identical. The sheets behind Home and its plan line still compute in
   the browser; they move with steps 2 and 3.
+- 2026-12-30: `GET /api/view/adaptations` in tekio.api #80 (v2.2.98): the
+  header, all four muscle-linked maps with their lists, and the spectrum in one
+  answer. The four maps share their per-entry work, about 3.5 ms on an invented
+  year of logging against a Worker's 10 ms. The web draws it in tekio.web #8
+  (v2.2.99). Left for later steps: the muscle sheet, and the rx sheet's static
+  copy, which the web still takes from the package.
 
 ## Summary
 
@@ -89,7 +95,7 @@ After a write the web asks for the view again. The cost, accepted on
 
 ## Acceptance
 
-- [ ] Home draws from `GET /api/view/home`, pixel-identical to before
+- [x] Home draws from `GET /api/view/home`, pixel-identical to before
 - [ ] Adaptations draws from its view
 - [ ] Readiness draws from its view
 - [ ] The capture screens take their read-only figures from views
