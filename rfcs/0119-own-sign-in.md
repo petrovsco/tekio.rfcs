@@ -3,8 +3,8 @@ title: Our own sign-in — an emailed code and passkeys, on the web and on Andro
 authors: [Peter Petrov]
 created: 2026-12-30
 last_updated: 2026-12-30
-status: backlog
-status_note: "Direction chosen 2026-12-30: own code, as in the handover, not Supabase Auth. Nothing is built. The email sender and the passkey domain wait for a decision."
+status: in progress
+status_note: "Step 1 is built and tested on a branch of tekio.api: codes, sessions and the attack tests. It is switched off until its migration, its keys and Brevo are set up. The web screen is next."
 label: infra
 release: 3.0.0
 ---
@@ -195,9 +195,10 @@ taken back.
 
 ## Unresolved questions
 
-1. **Who sends the email.** Recommended: Cloudflare Email Service, in the account
-   that already hosts the API. It needs the Workers Paid plan, is in beta, and
-   publishes no fixed daily limit. The paid plan also lifts the free plan's 10 ms
-   of computing per request.
-2. **The passkey domain.** Recommended: `tekio.fyi`, which covers the app and its
-   staging. Changing it later loses every passkey, so the name has to be final.
+None. Both were answered by Peter on 2026-12-30:
+
+1. **The email goes out through Brevo**, which his other projects use, not
+   through the Cloudflare service recommended here. Its free plan sends 300
+   emails a day, for everything in the account together; past that nobody gets
+   in with a code, so the count is watched before the release.
+2. **The passkey domain is `tekio.fyi`.** Changing it later loses every passkey.
