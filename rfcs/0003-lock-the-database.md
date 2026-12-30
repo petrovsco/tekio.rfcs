@@ -2,7 +2,7 @@
 title: Lock the database — real logins, and rows only their owner can read
 authors: [Peter Petrov]
 created: 2026-07-08
-last_updated: 2026-10-23
+last_updated: 2026-12-30
 status: in progress
 status_note: "Sign-in is on develop (staging) since v2.2.42 and works for the first account, with its full history. Open: a custom email sender before public sign-up, a second-account check, then the lock (step 4) and verification when sign-in reaches master."
 label: infra
@@ -51,6 +51,9 @@ release: 3.0.0
   session ended, and the sign-in screen asked for a new link). Reload keeps
   the session, confirmed by Peter. The built-in email limit stays for now, on
   his call; the custom sender is still due before public sign-up.
+- 2026-12-30 — Peter chose a sign-in of our own over Supabase Auth
+  ([0119](0119-own-sign-in.md)). It replaces step 2's link and the custom sender
+  box; the owner policies and the lock stay, and the lock waits for 0119's sweep.
 
 ## Summary
 

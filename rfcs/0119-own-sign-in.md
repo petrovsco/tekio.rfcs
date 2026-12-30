@@ -1,0 +1,203 @@
+---
+title: Our own sign-in — an emailed code and passkeys, on the web and on Android
+authors: [Peter Petrov]
+created: 2026-12-30
+last_updated: 2026-12-30
+status: backlog
+status_note: "Direction chosen 2026-12-30: own code, as in the handover, not Supabase Auth. Nothing is built. The email sender and the passkey domain wait for a decision."
+label: infra
+release: 3.0.0
+---
+
+# RFC 0119: Our own sign-in — an emailed code and passkeys, on the web and on Android
+
+## Summary
+
+Replace the emailed sign-in link of Supabase Auth ([0003](0003-lock-the-database.md))
+with a sign-in of our own inside the API: an 8-digit emailed code, a passkey
+(finger, face or screen lock) as the quick way back in, and sessions that the
+API can end at once. The web app and the Android app use the same routes. The
+design is the one in [0119/handover.md](0119/handover.md), already running on
+the test environment of another app; this file says how it lands on Tekiō and
+where it differs. Where the two disagree, this file wins.
+
+## Motivation
+
+- **A link is the wrong shape for an installed app.** It opens in the browser,
+  not in the app, and needs a redirect address of the app's own.
+- **Google Play is planned for January 2027.** A store app needs a sign-in that
+  works inside it, a way for the reviewer to get in, and account deletion.
+- **An account holds health data.** Today nobody is told when a new device
+  signs in, and a change to the account cannot be taken back.
+
+**The case against, kept on purpose.** Supabase Auth already sends codes and has
+passkeys (labelled experimental on 2026-12-30), and
+[0095](0095-backend-platform-decision.md) chose it for accounts. Own code means
+that nobody else looks for holes in it, shortly before a release. It was put to
+Peter as the recommendation and he chose own code. The answer to the risk is
+that the attack tests are part of step 1, not a later clean-up.
+
+## Goals
+
+- One sign-in for the web and for Android: a code always works, a passkey is
+  offered and never required.
+- A session ends at once, on the server, for one device or for all.
+- Every change to the account needs a fresh proof, is told by email, and can be
+  taken back for 7 days.
+- A person can delete the account and everything in it, in the app and from a
+  web page.
+- The owner policies of 0003 stay as they are, and no existing row moves.
+
+## Non-Goals
+
+- Google sign-in, and letting a TV in (handover, section 8).
+- Passwords, SMS, security questions.
+- ML-DSA and encrypted public keys, which the handover calls optional.
+- Moving the app's own tables off PostgREST.
+- iOS. The same routes will serve it.
+
+## Proposal
+
+### Where it lives
+
+A package `packages/signin` in `tekio.api`, mounted at `/api/auth/v1/`. The web
+Worker already passes `/api/*` on from the app's own host, so the session cookie
+belongs to the site and no routing changes. The rest of the API calls one
+function of it: *whose session is this?*
+
+### How the database learns who is asking
+
+This is the part the handover does not cover. The owner policies ask
+`app.current_user_id()`, which reads the user from a signed token, and the API
+reaches the tables through PostgREST with that token. So:
+
+1. The client sends its session: a cookie on the web, `Authorization: Bearer`
+   on Android. It never sees a database token again.
+2. The API looks the session up and finds the account.
+3. The API signs a token for that one request: `role: authenticated`,
+   `sub: <account id>`, valid for one minute. PostgREST and the policies take
+   it from there, unchanged.
+
+The signing key is an ES256 key we generate and import into the project's *JWT
+signing keys*. According to Supabase's documentation a new key is trusted only
+once it has been rotated into use, so it is imported and then rotated in. The
+old secret must **not** be revoked at that point, because the anon key is signed
+with it. **Whoever holds this key can sign a token for any user or role**, so it
+is a Worker secret only. Staging and production share it, because they share the
+project. It never reaches CI, a log or a client.
+
+The first account keeps its rows: its account id *is* the existing user id, so
+the `app_metadata` claim of 0003 is no longer needed for it.
+
+### The sign-in's own tables
+
+A schema `signin`, holding the tables of the handover's section 7, and a
+database role `signin_service` that can touch that schema and nothing else. The
+schema is not exposed through PostgREST. The API reaches it over a direct
+Postgres connection, because counting tries, renewing keys and creating an
+account need real transactions and locks. At Cloudflare that is Hyperdrive with
+**query caching off**: a cached session lookup would keep an ended session alive.
+
+Deleting an account must also delete the person's rows in the app's tables. One
+function owned by the schema's owner does it, takes only an account id whose
+deletion was just proven, and is the single exception to the role's fence.
+
+### What differs from the handover
+
+| Handover | Here | Why |
+|---|---|---|
+| A different passkey domain for testing | One, for staging and production | Both use one database and the same accounts, so a passkey must open both |
+| Turnstile past the limits | Left out at first; the limits stay | One less third party. Add it if the limits are hit by strangers |
+| Two keys outside the database, HMAC and encryption | HMAC and the database signing key | Public keys are not encrypted; the signing key is explained above |
+| A page at `/auth/` | `/api/auth/v1/` | The web Worker already forwards `/api/` |
+
+### What happens to the assistant connector (0099)
+
+The connector on `tekio.api` PR 49 signs an assistant in through **Supabase's
+OAuth 2.1 server**, which only knows Supabase logins. Once accounts are ours it
+cannot work as written, and Supabase's OAuth server must not be switched on for
+it. What changes and what stays:
+
+- **Replaced:** the authorization server. The API issues the grants itself, with
+  a maintained OAuth library for Workers rather than a protocol of our own.
+- **Stays, on a new footing:** the `/oauth/consent` page. It asks our session
+  who the person is, and needs "Is it you?" before *Allow*, as letting another
+  device in does.
+- **Stays as built:** the MCP tools, the undo, and the marking of an
+  assistant's writes. That marking reads a `client_id` claim in the token, and
+  the API puts the same claim in the one-minute token it signs.
+- **An assistant's grant** is listed under *My account* beside the devices, can
+  be ended there, and never counts as fresh.
+
+PR 49 therefore waits for step 3 below, and its sign-in half is rebuilt after it.
+The connector is not needed for Google Play.
+
+### Order of work
+
+Each step is a pull request to `develop` in `tekio.api`, then one in `tekio.web`.
+While a step is on staging only, the API accepts the Supabase token beside the
+new session, so neither repository has to land first.
+
+1. **Codes and sessions** in the API: tables, `POST /codes`, `POST /codes/:id`,
+   session, renewal, sign-out, limits, the emails, and the attack tests of the
+   handover's section 10 against a real PostgreSQL.
+2. **The web sign-in screen**: email, then the code. `@supabase/auth-js` and the
+   token in `localStorage` leave the app. *My account* lists the devices.
+3. **"Is it you?"**, the emails about changes, "It was not me", changing the
+   email, and deleting the account, with a public page that starts the deletion
+   for Google Play's form.
+4. **Passkeys on the web**, then the API's half for Android: `assetlinks.json`
+   on the passkey domain and the app's signing-key origins, Google Play's
+   included.
+5. **The Android screens**, in `tekio.android` with [0096](0096-mobile-apps.md).
+   The link flow of `tekio.api` PR 48 is dropped, and with it the redirect
+   address it waited for.
+6. **The store reviewer's way in**: one address from the settings with a fixed
+   code, never fresh, absent without the setting.
+7. **Sweep.** The Supabase path leaves the API, sign-ups in Supabase Auth are
+   switched off, and 0003's lock runs at the release.
+
+**Not open to the public before step 3**: until then a stolen account cannot be
+taken back.
+
+### What needs Peter's word, each on its own
+
+- The migration that creates the schema and the role (additive, but on the
+  database production uses).
+- Importing and rotating in the signing key.
+- Every merge to `develop`, and the release.
+
+## Rationale
+
+- **A token per request, not direct Postgres everywhere.** Rewriting every
+  loader would be a second project. Signing a short token keeps the policies as
+  the second lock and changes one file.
+- **The new key, not the project's old shared secret.** Both could sign, but the
+  new one can be revoked alone.
+- **Inside the API, not a separate service.** The handover's source needs one
+  because several products share it. Tekiō is one product.
+
+## Acceptance
+
+- [ ] Every attack in section 10 of the handover has a test against a real
+      PostgreSQL, and each fails to get through
+- [ ] The first account signs in with a code on staging and sees its full history
+- [ ] A second account signs in to an empty app and reads none of the first's rows
+- [ ] A session ended on one device is refused on its next request there
+- [ ] Changing the email, adding a passkey and deleting the account are refused
+      without a proof from the last 10 minutes
+- [ ] "It was not me" takes back a changed email and ends every session
+- [ ] A deleted account leaves no row in any table
+- [ ] A passkey made on the web signs in on Android, on a real phone
+- [ ] The API refuses to start with a missing, short or repeated key
+- [ ] No Supabase login is needed anywhere, and new ones cannot be made
+- [ ] The connector (0099) names our authorization server, or its brief says when
+
+## Unresolved questions
+
+1. **Who sends the email.** Recommended: Cloudflare Email Service, in the account
+   that already hosts the API. It needs the Workers Paid plan, is in beta, and
+   publishes no fixed daily limit. The paid plan also lifts the free plan's 10 ms
+   of computing per request.
+2. **The passkey domain.** Recommended: `tekio.fyi`, which covers the app and its
+   staging. Changing it later loses every passkey, so the name has to be final.
