@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-30
 last_updated: 2026-12-30
 status: in progress
-status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last."
+status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. Step 3 has begun with tekio.api PR 87; 'Is it you?' is next and not started."
 label: infra
 release: 3.0.0
 ---
@@ -151,7 +151,8 @@ new session, so neither repository has to land first.
 3. **A new account's first Home.** The app asks for Home's view beside the start
    that writes the account's profile, so on the very first opening the view
    finds no profile and answers 500. The app asks again and shows Home, but every
-   new account files an error report. The reads take the defaults instead. Then
+   new account files an error report. The reads take the defaults instead
+   (tekio.api PR 87). Then
    **"Is it you?"**, the emails about changes, "It was not me", changing the
    email, and deleting the account, with a public page that starts the deletion
    for Google Play's form.
