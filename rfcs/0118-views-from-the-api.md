@@ -41,6 +41,14 @@ release: 3.0.0
 - 2026-12-30: Home's plan line and outline move into its view in tekio.api #84
   (v2.2.101), with `planPreview` now in `@tekio/core/catalogue`. The week
   sheet's line reads the same function and moves with step 4.
+- 2026-12-30: step 4 split by screen, in this order, from a list of what the
+  web still computes: **Cardio** (`GET /api/view/cardio`, the history in words,
+  and `/api/view/cardio/progress`, the chart in every time frame and a sport's
+  record); **Mobility** (this week's minutes per muscle, the chart, the
+  history); the **week sheet**'s outlook; **Profile** (max heart rate and the
+  readiness method); **Weights** (last time, bests, the finish dialog's two
+  maps, the lift search); and the log flow inside the muscle sheet. Cardio is
+  built on both sides and waits for #84 and #10 to merge under it.
 
 ## Summary
 
