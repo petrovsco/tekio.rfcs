@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-23
 last_updated: 2026-12-30
 status: in progress
-status_note: "Home, Adaptations and Readiness draw from their views. Waiting to merge: Home's muscle and quality sheets (tekio.web #10) and the day's plan in Home's view (tekio.api #84). The capture screens are next."
+status_note: "Every screen draws the views the API computes. Left: step 5, where the web takes its types from openapi.json and drops the npm packages, and publishing stops."
 label: infra
 depends: [116]
 release: 3.0.0
@@ -49,6 +49,27 @@ release: 3.0.0
   readiness method); **Weights** (last time, bests, the finish dialog's two
   maps, the lift search); and the log flow inside the muscle sheet. Cardio is
   built on both sides and waits for #84 and #10 to merge under it.
+- 2026-12-30: from here on, a pull request of this RFC merges into `develop`
+  by itself when its checks pass and the screen looks as before; anything that
+  looks, reads or behaves differently is asked first (Peter, on a card). A
+  view that cannot be read says so with a "Try again" button, on every screen
+  (Peter, on a card the same day).
+- 2026-12-30: Home's sheets and plan line merged on both sides (tekio.api #84,
+  tekio.web #10 and #12). **Cardio** draws its views (tekio.api #85, tekio.web
+  #13). **Mobility**, **Profile** and the **week sheet** draw theirs
+  (tekio.api #86, tekio.web #14).
+- 2026-12-30: **Weights** and the muscle sheet's log flow, the last of step 4:
+  tekio.api #88 (v2.2.105) serves `/api/view/weights`, `/lifts`, `/lift`,
+  `/muscle/lifts`, `/one-rep-max` and `/finish`; the web draws them in
+  tekio.web #15 (v2.2.105). The one-rep max, "fill from", personal bests, the
+  movement question and the exercise catalogue left the web app with their
+  tests. Forty-two screens compared before and after, on invented rows, are the
+  same. What stays in the web is what a form shows while it is typed in.
+- 2026-12-30: step 5 begins with the last copy the web took from the package.
+  tekio.api #90 (v2.2.106) puts it in the views: how to train each quality, the
+  donation note, the readiness gauge's normal band and the note beside a typed
+  heart rate. The tests of the coverage read and the classification, which
+  stood only in the web, moved beside the code they test.
 
 ## Summary
 
@@ -117,7 +138,7 @@ After a write the web asks for the view again. The cost, accepted on
 - [x] Home draws from `GET /api/view/home`, pixel-identical to before
 - [x] Adaptations draws from its view
 - [x] Readiness draws from its view
-- [ ] The capture screens take their read-only figures from views
+- [x] The capture screens take their read-only figures from views
 - [ ] tekio.web imports neither `@tekio/core` nor `@tekio/client`
 - [ ] Publishing stopped and both packages deprecated on npm
 
