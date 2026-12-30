@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-23
 last_updated: 2026-12-30
 status: in progress
-status_note: "Step 1 done (Home, tekio.web #7). Step 2: the API serves the Adaptations view (tekio.api #80); the web drawing it is tekio.web #8, waiting to merge. The sheets still compute in the browser."
+status_note: "Steps 1 and 2 done for the screens (tekio.web #7, #8). Step 3: the API serves the readiness sheet (tekio.api #81); the web drawing it is tekio.web #9, waiting to merge. Home's other sheets still compute in the browser."
 label: infra
 depends: [116]
 release: 3.0.0
@@ -30,6 +30,11 @@ release: 3.0.0
   year of logging against a Worker's 10 ms. The web draws it in tekio.web #8
   (v2.2.99). Left for later steps: the muscle sheet, and the rx sheet's static
   copy, which the web still takes from the package.
+- 2026-12-30: the web's Adaptations draws its view (tekio.web #8, v2.2.99).
+  `GET /api/view/readiness` in tekio.api #81 (v2.2.99) carries the readiness
+  sheet and loads only the rows it reads. The web draws it in tekio.web #9
+  (v2.2.100), pixel-identical. The captures inside the sheet still use the
+  store's rows and move with step 4.
 
 ## Summary
 
@@ -96,7 +101,7 @@ After a write the web asks for the view again. The cost, accepted on
 ## Acceptance
 
 - [x] Home draws from `GET /api/view/home`, pixel-identical to before
-- [ ] Adaptations draws from its view
+- [x] Adaptations draws from its view
 - [ ] Readiness draws from its view
 - [ ] The capture screens take their read-only figures from views
 - [ ] tekio.web imports neither `@tekio/core` nor `@tekio/client`
