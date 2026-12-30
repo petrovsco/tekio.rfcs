@@ -2,9 +2,9 @@
 title: Clients draw the views the API computes
 authors: [Peter Petrov]
 created: 2026-12-23
-last_updated: 2026-12-23
+last_updated: 2026-12-30
 status: in progress
-status_note: "Started 2026-12-23 after the repository split (0116). Step 1, the Home view in the API, is being built from the groundwork in tekio.api #48."
+status_note: "Step 1: the API serves the Home view (tekio.api #76) and the web draws it from the API (tekio.web #7, waiting to merge). Home's sheets still compute in the browser until steps 2 and 3."
 label: infra
 depends: [116]
 release: 3.0.0
@@ -18,6 +18,12 @@ release: 3.0.0
   lives in tekio.api and every client uses it through the API, which makes the
   npm packages unnecessary. Packages keep publishing until the last step
   (decided on a card the same day).
+- 2026-12-23: `GET /api/view/home` in tekio.api #76 (v2.2.94). The web's Home
+  draws `homeView` from the package, pixel-identical (tekio.web #3, v2.2.94).
+- 2026-12-30: the web's Home asks the API for its view, beside the start and
+  again whenever a row it reads changes (tekio.web #7, v2.2.98), and is
+  pixel-identical. The sheets behind Home and its plan line still compute in
+  the browser; they move with steps 2 and 3.
 
 ## Summary
 
