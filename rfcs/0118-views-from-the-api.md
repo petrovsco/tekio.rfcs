@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-23
 last_updated: 2026-12-30
 status: in progress
-status_note: "Steps 1 and 2 done for the screens (tekio.web #7, #8). Step 3: the API serves the readiness sheet (tekio.api #81); the web drawing it is tekio.web #9, waiting to merge. Home's other sheets still compute in the browser."
+status_note: "Home, Adaptations and Readiness draw from their views. Waiting to merge: Home's muscle and quality sheets (tekio.web #10) and the day's plan in Home's view (tekio.api #84). The capture screens are next."
 label: infra
 depends: [116]
 release: 3.0.0
@@ -35,6 +35,12 @@ release: 3.0.0
   sheet and loads only the rows it reads. The web draws it in tekio.web #9
   (v2.2.100), pixel-identical. The captures inside the sheet still use the
   store's rows and move with step 4.
+- 2026-12-30: `GET /api/view/muscle` and `/api/view/quality` in tekio.api #83
+  (v2.2.100) carry the sheets behind Home's map and tiles, one request a sheet
+  when it opens. The web draws them in tekio.web #10 (v2.2.101).
+- 2026-12-30: Home's plan line and outline move into its view in tekio.api #84
+  (v2.2.101), with `planPreview` now in `@tekio/core/catalogue`. The week
+  sheet's line reads the same function and moves with step 4.
 
 ## Summary
 
@@ -102,7 +108,7 @@ After a write the web asks for the view again. The cost, accepted on
 
 - [x] Home draws from `GET /api/view/home`, pixel-identical to before
 - [x] Adaptations draws from its view
-- [ ] Readiness draws from its view
+- [x] Readiness draws from its view
 - [ ] The capture screens take their read-only figures from views
 - [ ] tekio.web imports neither `@tekio/core` nor `@tekio/client`
 - [ ] Publishing stopped and both packages deprecated on npm
