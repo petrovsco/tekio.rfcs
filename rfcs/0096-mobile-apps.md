@@ -4,9 +4,9 @@ authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2026-12-31
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Left for the store: a privacy policy, account deletion in the app and the 12-tester, 14-day test."
+status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Account deletion is written on a branch and waits for 0119's routes. Left for the store: the privacy policy (0120) and the 12-tester, 14-day test."
 label: feature
-depends: [118, 119]
+depends: [118, 119, 120]
 release: 3.0.0
 ---
 
@@ -101,6 +101,12 @@ on 2026-10-04 partly because the app could not remind
 
 - 2026-12-31: `develop` created in `tekio.android` at v2.2.117 on Peter's word,
   and tekio.api #48, which held the first Android tree, closed unmerged.
+- 2026-12-31, later: **My account** is written for the phone on a branch
+  (`claude/my-account`, v2.2.118): the devices signed in, a new email address and
+  deleting the account, as the web's branch has them. It waits for their routes
+  to reach `tekio.api`'s `develop` (0119); the
+  description's pin moves there first. The privacy policy has its own RFC,
+  [0120](0120-privacy-policy.md).
 
 ## Android, from here
 
