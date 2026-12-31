@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2026-12-31
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Account deletion is written on a branch and waits for 0119's routes. Left for the store: the privacy policy (0120), the company's D-U-N-S number and Google Play account, and a release signing key."
+status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.117) and matches the web's pictures on invented rows. The test build runs on a real phone since 2026-12-31, on sample data: signing in waits for 0119 to be switched on for staging. My account, with account deletion, is tekio.android #1. Left for the store: the privacy policy (0120), the company's D-U-N-S number and Google Play account, and a release signing key."
 label: feature
 depends: [118, 119, 120]
 release: 3.0.0
@@ -103,14 +103,16 @@ on 2026-10-04 partly because the app could not remind
   and tekio.api #48, which held the first Android tree, closed unmerged.
 - 2026-12-31, later: **My account** is written for the phone on a branch
   (`claude/my-account`, v2.2.118): the devices signed in, a new email address and
-  deleting the account, as the web's branch has them. It waits for their routes
-  to reach `tekio.api`'s `develop` (0119); the
-  description's pin moves there first. The privacy policy has its own RFC,
-  [0120](0120-privacy-policy.md).
+  deleting the account, as the web's branch has them. Their routes reached
+  `tekio.api`'s `develop` the same day (v2.2.111), and the description's pin
+  moved there; the branch is tekio.android #1. The privacy policy has its own
+  RFC, [0120](0120-privacy-policy.md).
 - 2026-12-31: Tekiō is published in Google Play by a company (Peter), so the
   account is an organization's. The 12-tester, 14-day test is asked of
   [personal accounts](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)
   only; a D-U-N-S number is needed instead.
+- 2026-12-31: the test build (2.2.118) is installed on a real phone, a Pixel 10
+  with Android 17, and starts there. It shows sample data until signing in works.
 
 ## Android, from here
 
