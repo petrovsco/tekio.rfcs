@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-30
 last_updated: 2026-12-31
 status: in progress
-status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. The API's half of step 3 is merged since 2026-12-31, its migration applied: tekio.api v2.2.110 (PR 87, a new account's first Home) and v2.2.111 (PR 89: 'Is it you?', a new email, 'It was not me', deleting the account). Its web screens are tekio.web PR 16, a draft on top of PR 11. Next is step 4, passkeys on the web, not started."
+status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. The API's half of step 3 is merged since 2026-12-31, its migration applied: tekio.api v2.2.110 (PR 87, a new account's first Home) and v2.2.111 (PR 89: 'Is it you?', a new email, 'It was not me', deleting the account). Its web screens are tekio.web PR 16, a draft on top of PR 11. Step 4's passkeys on the web are built and wait: tekio.api PR 95, whose migration is not applied, and tekio.web PR 20, a draft on top of PR 16. Next is the switch-on on staging, which waits for Brevo."
 label: infra
 release: 3.0.0
 ---
@@ -118,6 +118,8 @@ every table in `public` with a `user_id`, so a table added later is covered.
 | Two keys outside the database, HMAC and encryption | HMAC and the database signing key | Public keys are not encrypted; the signing key is explained above |
 | An "It was not me" link cancels the later links | It takes the later changes back too | Otherwise an owner who pressed the link about the new device first would lose the one that brings the address back |
 | A page at `/auth/` | `/api/auth/v1/` | The web Worker already forwards `/api/` |
+| "It was not me" removes the ways in added in the last 7 days | Those added since 7 days before the change it takes back | A link pressed on its last day would otherwise miss a passkey the thief added just before the change |
+| "It was not me" takes every change back, so a removed passkey too | A removed passkey stays removed | The owner may have removed it because somebody else has the phone. A code always works, and a new passkey takes a minute |
 
 ### What happens to the assistant connector (0099)
 
@@ -159,9 +161,10 @@ new session, so neither repository has to land first.
    **"Is it you?"**, the emails about changes, "It was not me", changing the
    email, and deleting the account, with a public page about it for Google
    Play's form (tekio.api PR 89, tekio.web PR 16).
-4. **Passkeys on the web**, then the API's half for Android: `assetlinks.json`
-   on the passkey domain and the app's signing-key origins, Google Play's
-   included.
+4. **Passkeys on the web** (tekio.api PR 95, tekio.web PR 20), then the API's half
+   for Android: `assetlinks.json` on the passkey domain and the app's
+   signing-key origins, Google Play's included. The API knows such an origin
+   already, through the setting `SIGNIN_ANDROID_KEYS`.
 5. **The Android screens**, in `tekio.android` with [0096](0096-mobile-apps.md).
    The link flow of `tekio.api` PR 48 is dropped, and with it the redirect
    address it waited for.
@@ -180,8 +183,8 @@ In this order, on staging first. Each step is done by hand, because none of the
 values may stand in a public repository.
 
 1. The migration (done on 2026-12-30, version `20261230162950`), the second one
-   (done on 2026-12-31, version `20261231084640`), then a password for
-   `signin_service`.
+   (done on 2026-12-31, version `20261231084640`), the third for passkeys (in
+   tekio.api PR 95, not applied), then a password for `signin_service`.
 2. **The accounts that exist already**: a row in `signin.account` under the id
    their history is filed under, and their address in `signin.account_email`.
    Without it the first code to that address opens a new, empty account, and the
@@ -189,10 +192,11 @@ values may stand in a public repository.
 3. Hyperdrive to the database as `signin_service`, with query caching off.
 4. The ES256 key, imported and rotated in. The old secret is not revoked.
 5. Brevo: `tekio.fyi` proven as a sender (SPF, DKIM, DMARC), and an API key.
-6. The Worker's secrets and settings, then `SIGN_IN` on.
+6. The Worker's secrets and settings, `SIGNIN_PASSKEY_DOMAIN` (`tekio.fyi`) among
+   them, then `SIGN_IN` on.
 7. The web screen (step 2 of the work, tekio.web PR 11) is merged only now: it
    knows no other sign-in, so before this it would lock everybody out of
-   staging. PR 16, on top of it, follows.
+   staging. PR 16 and then PR 20, on top of it, follow.
 
 Before the app is in Google Play: `/delete-account` has to open without the
 password gate, and it has to say for how long the email service keeps a record of
@@ -200,8 +204,8 @@ what it sent.
 
 ### What needs Peter's word, each on its own
 
-- Each migration (additive, but on the database production uses): the first was
-  applied on Peter's word, the second waits for it.
+- Each migration (additive, but on the database production uses): the first two
+  were applied on Peter's word, the third waits for it.
 - Importing and rotating in the signing key.
 - Every merge to `develop`, and the release.
 
@@ -233,8 +237,9 @@ what it sent.
 - [ ] The first account signs in with a code on staging and sees its full history
 - [ ] A second account signs in to an empty app and reads none of the first's rows
 - [ ] A session ended on one device is refused on its next request there
-- [ ] Changing the email, adding a passkey and deleting the account are refused
-      without a proof from the last 10 minutes
+- [x] Changing the email, adding a passkey and deleting the account are refused
+      without a proof from the last 10 minutes (attack tests, tekio.api PR 89 and
+      PR 95)
 - [x] "It was not me" takes back a changed email and ends every session (attack
       tests, tekio.api PR 89)
 - [x] A deleted account leaves no row in any table (the same tests, and once on a
