@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-31
 last_updated: 2026-12-31
 status: in progress
-status_note: "A first draft of the text is written from what the code does and waits for Peter's review. It cannot be published before the database is locked (0003), the own sign-in is on for everyone (0119) and the app asks for consent, which no screen does yet."
+status_note: "A first draft of the text waits for Peter's review. The question about health data is on develop in the API (v2.2.112), on the web (v2.2.109) and on the phone (v2.2.119), and its table is live since 2026-12-31. The text cannot be published before the database is locked (0003) and the own sign-in is on for everyone (0119)."
 label: infra
 depends: [3, 119]
 release: 3.0.0
@@ -16,7 +16,7 @@ release: 3.0.0
 
 A privacy policy a person can read before signing up, in the app and at a public
 address, saying what Tekiō keeps, why, who else handles it, for how long and how
-to delete it. With it, the one screen it depends on: asking for explicit consent
+to delete it. With it, the one question it depends on: explicit consent
 before the first health reading is kept.
 
 ## Motivation
@@ -71,14 +71,31 @@ the phone (`scripts/terms.sh` in `tekio.android`).
 
 ### Consent
 
-A step after the first sign-in, before Home: what health data Tekiō keeps and
-what for, one box that is not ticked beforehand, and the policy one tap away.
-The API records the version of the text and the time. Without consent the health
-logs stay closed; the training logs work.
+Asked for just in time (doctrine P1), at the first thing that needs it, and not
+as a step before Home: who only logs training never meets the question.
+
+- **The API decides.** It answers 403 `CONSENT_NEEDED` to a write that holds
+  health data until the person has agreed; the web and the phone show the words
+  over whatever is open, send the yes and repeat the same write. No form knows
+  about it, and a client that forgets to ask cannot keep anything.
+- **What needs it**: sleep, sauna, cold, body weight, blood donations, the
+  morning HRV and check-in, a heart rate in a cardio or sport session, the max
+  heart rate, and asking Garmin for a sync. Lifts, mobility, plans and every
+  other setting do not. An account that exists already is asked at its next such
+  save.
+- **The words live in the API** (`packages/core/src/healthConsent.ts`), so every
+  client shows the same ones, under a version. A yes names the version that was
+  read, and is kept with its time in `public.health_consents`. A new version
+  asks everyone again; the company's name will be one, once it is known.
+- **Taken back in Settings**, under "Your health data". That deletes the health
+  data at once and leaves the training: the sessions lose their heart rate and
+  stay. The scheduled Garmin sync stops for good until there is a yes again.
 
 ## Rationale
 
-The text is written before the consent screen because the screen quotes it. A
+Consent was first proposed as a step before Home. It moved to the first save
+that needs it because most people would have said yes to something they had not
+met yet, and because a refusal then costs exactly one entry and not the app. A
 policy from a generator was not used: it names what apps usually do, and the
 store and the law both hold us to what this one does.
 
@@ -89,7 +106,8 @@ store and the law both hold us to what this one does.
 - [ ] The sent emails and the fault reports have a set length of keeping, and something deletes them at its end
 - [ ] The length database backups are kept is stated for the plan in use
 - [ ] The database is locked ([0003](0003-lock-the-database.md)), so only the owner's sign-in reads a row
-- [ ] The app asks for consent before the first health reading, and the API keeps the version and the time
+- [x] The app asks for consent before the first health reading, and the API keeps the version and the time
+- [x] A yes is taken back in Settings, and the health data is deleted with it
 - [ ] The policy opens from Settings on the web and on the phone
 - [ ] The policy and `/delete-account` open at a public address with no password
 - [ ] A lawyer has read it
@@ -109,5 +127,5 @@ store and the law both hold us to what this one does.
    months proposed)?
 3. Is the Garmin sync open to other people at launch? It works for one account
    today, and the policy has a paragraph for it only if it is.
-4. Does a person who refuses consent use the training logs alone, as proposed,
-   or not get in?
+4. The policy is one tap away from the question once it has an address. Until
+   then the question stands without the link.
