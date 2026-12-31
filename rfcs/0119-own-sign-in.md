@@ -2,9 +2,9 @@
 title: Our own sign-in — an emailed code and passkeys, on the web and on Android
 authors: [Peter Petrov]
 created: 2026-12-30
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 status: in progress
-status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. Step 3 is written and waits to be merged: tekio.api PR 87 (a new account's first Home), tekio.api PR 89 ('Is it you?', a new email, 'It was not me', deleting the account; its migration is a file and is not applied) and tekio.web PR 16, a draft on top of PR 11. Next is step 4, passkeys on the web, not started."
+status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. The API's half of step 3 is merged since 2026-12-31, its migration applied: tekio.api v2.2.110 (PR 87, a new account's first Home) and v2.2.111 (PR 89: 'Is it you?', a new email, 'It was not me', deleting the account). Its web screens are tekio.web PR 16, a draft on top of PR 11. Next is step 4, passkeys on the web, not started."
 label: infra
 release: 3.0.0
 ---
@@ -180,7 +180,7 @@ In this order, on staging first. Each step is done by hand, because none of the
 values may stand in a public repository.
 
 1. The migration (done on 2026-12-30, version `20261230162950`), the second one
-   from tekio.api PR 89 (waits for Peter's word), then a password for
+   (done on 2026-12-31, version `20261231084640`), then a password for
    `signin_service`.
 2. **The accounts that exist already**: a row in `signin.account` under the id
    their history is filed under, and their address in `signin.account_email`.
@@ -192,7 +192,7 @@ values may stand in a public repository.
 6. The Worker's secrets and settings, then `SIGN_IN` on.
 7. The web screen (step 2 of the work, tekio.web PR 11) is merged only now: it
    knows no other sign-in, so before this it would lock everybody out of
-   staging. PR 16, on top of it, follows once PR 89 is merged.
+   staging. PR 16, on top of it, follows.
 
 Before the app is in Google Play: `/delete-account` has to open without the
 password gate, and it has to say for how long the email service keeps a record of
