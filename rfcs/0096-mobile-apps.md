@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2026-12-31
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Account deletion is written on a branch and waits for 0119's routes. Left for the store: the privacy policy (0120) and the 12-tester, 14-day test."
+status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Account deletion is written on a branch and waits for 0119's routes. Left for the store: the privacy policy (0120), the company's D-U-N-S number and Google Play account, and a release signing key."
 label: feature
 depends: [118, 119, 120]
 release: 3.0.0
@@ -107,6 +107,10 @@ on 2026-10-04 partly because the app could not remind
   to reach `tekio.api`'s `develop` (0119); the
   description's pin moves there first. The privacy policy has its own RFC,
   [0120](0120-privacy-policy.md).
+- 2026-12-31: Tekiō is published in Google Play by a company (Peter), so the
+  account is an organization's. The 12-tester, 14-day test is asked of
+  [personal accounts](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)
+  only; a D-U-N-S number is needed instead.
 
 ## Android, from here
 
@@ -119,9 +123,10 @@ on 2026-10-04 partly because the app could not remind
 4. **Screens, in the order of daily use**: Home's sheets; Weights logging
    (sets, holds, supersets, reordering, the finish dialog); the Planned card
    and the week; Cardio and Mobility; Adaptations; Profile, Settings, account.
-5. **Store**: the Play developer account and its 12-tester, 14-day closed test
-   (required of new personal accounts), privacy policy, account deletion in
-   the app. Starts alongside step 4, not after it.
+5. **Store**: an organization's Play developer account and the company's
+   D-U-N-S number for it (free, up to 30 days), the privacy policy
+   ([0120](0120-privacy-policy.md)), account deletion in the app. Starts
+   alongside step 4, not after it.
 6. **Health Connect** and notifications, then iOS on the same API.
 
 **The API is a public contract from step 2.** An installed app lags the API,

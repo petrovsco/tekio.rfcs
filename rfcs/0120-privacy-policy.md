@@ -97,15 +97,14 @@ store and the law both hold us to what this one does.
 
 ## Unresolved questions
 
-1. Which company or person is the operator, and which contact for privacy? It
-   decides the Google Play account too. Google wants an organization account for
-   "health apps" ([account types](https://support.google.com/googleplay/android-developer/answer/13634885?hl=en))
+1. Which company, at which address, with which contact for privacy? That it is a
+   company is decided (Peter, 2026-12-31): Google wants an organization account
+   for "health apps" ([account types](https://support.google.com/googleplay/android-developer/answer/13634885?hl=en))
    and counts fitness and sleep among the health categories
-   ([categories](https://support.google.com/googleplay/android-developer/answer/13996367?hl=en)),
-   though its examples for the rule are medical and research apps only. An
-   organization needs a D-U-N-S number and shows its address and phone in the
-   store. A personal account needs 12 testers for 14 days first
-   ([testing](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)).
+   ([categories](https://support.google.com/googleplay/android-developer/answer/13996367?hl=en)).
+   The account needs the company's D-U-N-S number, and the store shows its legal
+   name, address, phone and email
+   ([what Google asks](https://support.google.com/googleplay/android-developer/answer/13628312?hl=en)).
 2. How long do we keep sent emails (one month proposed) and fault reports (12
    months proposed)?
 3. Is the Garmin sync open to other people at launch? It works for one account
