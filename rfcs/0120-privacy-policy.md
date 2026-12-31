@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-31
 last_updated: 2026-12-31
 status: in progress
-status_note: "A first draft of the text waits for Peter's review. The question about health data is built in the API, on the web and on the phone, on branches, and waits for Peter's go-ahead on its database change. The text cannot be published before the database is locked (0003) and the own sign-in is on for everyone (0119)."
+status_note: "A first draft of the text waits for Peter's review. The question about health data is on develop in the API (v2.2.112), on the web (v2.2.109) and on the phone (v2.2.119), and its table is live since 2026-12-31. The text cannot be published before the database is locked (0003) and the own sign-in is on for everyone (0119)."
 label: infra
 depends: [3, 119]
 release: 3.0.0
@@ -106,8 +106,8 @@ store and the law both hold us to what this one does.
 - [ ] The sent emails and the fault reports have a set length of keeping, and something deletes them at its end
 - [ ] The length database backups are kept is stated for the plan in use
 - [ ] The database is locked ([0003](0003-lock-the-database.md)), so only the owner's sign-in reads a row
-- [ ] The app asks for consent before the first health reading, and the API keeps the version and the time
-- [ ] A yes is taken back in Settings, and the health data is deleted with it
+- [x] The app asks for consent before the first health reading, and the API keeps the version and the time
+- [x] A yes is taken back in Settings, and the health data is deleted with it
 - [ ] The policy opens from Settings on the web and on the phone
 - [ ] The policy and `/delete-account` open at a public address with no password
 - [ ] A lawyer has read it
