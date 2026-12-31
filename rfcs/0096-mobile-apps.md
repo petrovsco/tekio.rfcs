@@ -2,9 +2,9 @@
 title: Android and iOS apps beside the web app
 authors: [Peter Petrov]
 created: 2026-10-04
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: every screen of the web app is written on a branch (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Left for the store: a privacy policy, account deletion in the app and the 12-tester, 14-day test."
+status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Left for the store: a privacy policy, account deletion in the app and the 12-tester, 14-day test."
 label: feature
 depends: [118, 119]
 release: 3.0.0
@@ -98,6 +98,9 @@ on 2026-10-04 partly because the app could not remind
   on purpose: the import reads the clipboard itself, because a year of entries is
   no text to paste into a field; an export too large for Android's clipboard asks
   for a later date; and a plan cannot be saved before it has a target.
+
+- 2026-12-31: `develop` created in `tekio.android` at v2.2.117 on Peter's word,
+  and tekio.api #48, which held the first Android tree, closed unmerged.
 
 ## Android, from here
 
