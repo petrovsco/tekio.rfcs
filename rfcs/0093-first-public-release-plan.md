@@ -2,7 +2,7 @@
 title: The first public release — the map of the work
 authors: [Peter Petrov]
 created: 2026-10-04
-last_updated: 2026-12-21
+last_updated: 2026-12-31
 status: in progress
 status_note: "Mapped 2026-10-04. Building started 2026-10-20 with accounts (0003) and the shared core (0094). Decided 2026-10-05: stay on Supabase, native apps, agent help outside the app first, launch free, the plan tagged 3.0.0, and the doctrine rewritten for every user. Planned exercises (0098) left the plan for 2.2.0 and its own thread. The free/paid principle decided 2026-10-20: manual free, automatic paid. Both repos licensed Apache 2.0 the same day. 2026-12-21: the paid tier dropped (0097 discarded) and the in-app agent with it."
 label: infra
@@ -95,7 +95,7 @@ anywhere but the database, and Postgres moves.
 | 5 | Agent access | [0099](0099-agent-access.md) | 3 | Only from outside: an MCP connector on the same API that the user adds to their own assistant. **No in-app agent** (Peter, 2026-12-21) |
 | 6 | Planned exercises (**2.2.0**, ahead of the rest) | [0098](done/0098-planned-exercises.md) | — | A `planned` state that never counts toward the body map, shown as its own layer rather than a switch |
 | 7 | ~~Free and paid tiers~~ | [0097](done/0097-free-and-paid-tiers.md) | — | **Dropped 2026-12-21**: no paid tier; everything is free, agents connect from the user's own assistant. No entitlements, no billing |
-| 8 | Launch readiness | [0111](0111-terms-of-service.md) Terms of Service (opened 2026-10-20); the rest when 2–4 land | 2, 4 | Terms of Service ([0111](0111-terms-of-service.md)), privacy policy, the name's trademark position ([search, 2026-10-20](0093/trademark-search-2026-10-20.md): EU class 42 clear, class 9 crowded, a US filing for the same kind of app), account deletion and export in the app, store listings, and the landing site's release form turning into a link to the app (the site itself goes public with 2.2.0, [0084](done/0084-public-landing-site.md)) |
+| 8 | Launch readiness | [0111](0111-terms-of-service.md) Terms of Service (opened 2026-10-20); the rest when 2–4 land | 2, 4 | Terms of Service ([0111](0111-terms-of-service.md)), privacy policy and consent ([0120](0120-privacy-policy.md), opened 2026-12-31), the name's trademark position ([search, 2026-10-20](0093/trademark-search-2026-10-20.md): EU class 42 clear, class 9 crowded, a US filing for the same kind of app), account deletion and export in the app, store listings, and the landing site's release form turning into a link to the app (the site itself goes public with 2.2.0, [0084](done/0084-public-landing-site.md)) |
 
 Workstreams 4, 5 and 6 can run side by side once 3 lands. 7's principle (which
 feature goes where) can be decided at any time; only its billing waits.

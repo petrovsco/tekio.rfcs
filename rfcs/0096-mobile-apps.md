@@ -4,9 +4,9 @@ authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2026-12-31
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Left for the store: a privacy policy, account deletion in the app and the 12-tester, 14-day test."
+status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop and matches the web's pictures on invented rows. The test build runs on a real phone since 2026-12-31, on sample data: signing in waits for 0119 to be switched on for staging. My account, with account deletion, is on develop (v2.2.118). Left for the store: the privacy policy (0120), the company's D-U-N-S number and Google Play account, and a release signing key."
 label: feature
-depends: [118, 119]
+depends: [118, 119, 120]
 release: 3.0.0
 ---
 
@@ -101,6 +101,18 @@ on 2026-10-04 partly because the app could not remind
 
 - 2026-12-31: `develop` created in `tekio.android` at v2.2.117 on Peter's word,
   and tekio.api #48, which held the first Android tree, closed unmerged.
+- 2026-12-31, later: **My account** is written for the phone on a branch
+  (`claude/my-account`, v2.2.118): the devices signed in, a new email address and
+  deleting the account, as the web's branch has them. Their routes reached
+  `tekio.api`'s `develop` the same day (v2.2.111), and the description's pin
+  moved there; merged as tekio.android #1. The privacy policy has its own
+  RFC, [0120](0120-privacy-policy.md).
+- 2026-12-31: Tekiō is published in Google Play by a company (Peter), so the
+  account is an organization's. The 12-tester, 14-day test is asked of
+  [personal accounts](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en)
+  only; a D-U-N-S number is needed instead.
+- 2026-12-31: the test build (2.2.118) is installed on a real phone, a Pixel 10
+  with Android 17, and starts there. It shows sample data until signing in works.
 
 ## Android, from here
 
@@ -113,9 +125,10 @@ on 2026-10-04 partly because the app could not remind
 4. **Screens, in the order of daily use**: Home's sheets; Weights logging
    (sets, holds, supersets, reordering, the finish dialog); the Planned card
    and the week; Cardio and Mobility; Adaptations; Profile, Settings, account.
-5. **Store**: the Play developer account and its 12-tester, 14-day closed test
-   (required of new personal accounts), privacy policy, account deletion in
-   the app. Starts alongside step 4, not after it.
+5. **Store**: an organization's Play developer account and the company's
+   D-U-N-S number for it (free, up to 30 days), the privacy policy
+   ([0120](0120-privacy-policy.md)), account deletion in the app. Starts
+   alongside step 4, not after it.
 6. **Health Connect** and notifications, then iOS on the same API.
 
 **The API is a public contract from step 2.** An installed app lags the API,
