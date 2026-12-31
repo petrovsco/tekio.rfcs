@@ -2,13 +2,17 @@
 title: Free and paid tiers — where the line falls
 authors: [Peter Petrov]
 created: 2026-10-04
-last_updated: 2026-10-20
-status: backlog
-status_note: "Launch free, billing later (Peter, 2026-10-05). Principle decided 2026-10-20: what a person types by hand is free; what writes data automatically (AI generation, linked assistants, syncs) carries a small charge. The read-only connector stays free. Open: the history row."
+last_updated: 2026-12-21
+status: discarded
+status_note: "Discarded 2026-12-21 on Peter's call: there is no paid tier. Every feature is free; an agent connects from the user's own assistant, so Tekiō carries no model cost to recover. Kept for the reasoning."
 label: backlog
 depends: [3, 94]
 release: 3.0.0
 ---
+
+## Progress log
+
+- 2026-12-21: discarded. Peter removed the paid variant entirely; agents connect from the user's own assistant profile, never inside the app, so nothing remains to charge for. The entitlement check, the store purchases and the billing plumbing are not built.
 
 # RFC 0097: Free and paid tiers — where the line falls
 

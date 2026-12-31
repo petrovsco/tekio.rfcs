@@ -2,11 +2,11 @@
 title: Android and iOS apps beside the web app
 authors: [Peter Petrov]
 created: 2026-10-04
-last_updated: 2026-10-23
-status: backlog
-status_note: "Approach decided 2026-10-05 by Peter: native apps, Swift for iOS and Kotlin for Android, beside the web app. The API (0094) is done since 2026-10-23 and serves the reads computed on the server, so nothing outside this RFC blocks it."
-label: backlog
-depends: [94]
+last_updated: 2026-12-31
+status: in progress
+status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.117) and matches the web's pictures on invented rows. Nobody has held it on a phone yet: signing in waits for 0119 on staging, and until then a test build shows sample data. Left for the store: a privacy policy, account deletion in the app and the 12-tester, 14-day test."
+label: feature
+depends: [118, 119]
 release: 3.0.0
 ---
 
@@ -61,11 +61,66 @@ on 2026-10-04 partly because the app could not remind
    Apple and Google (0003).
 3. **Store requirements**, checked at kickoff: in-app account deletion (App Store
    guideline 5.1.1(v)), a privacy policy and the health-data declarations on both
-   stores, and in-app purchase for digital subscriptions (0097).
+   stores. No in-app purchase: there is no paid tier (0097 discarded 2026-12-21).
 4. **Garmin** for other users needs Garmin's own developer programme rather than
    the owner's login that the syncs use today; until then Garmin users reach
    readiness through the phone's health store, where Garmin Connect can write.
    (Inferred; to confirm at kickoff.)
+
+## Progress log
+
+- 2026-10-23: Android started on tekio #48 (the API it needs, a Compose
+  scaffold with sign-in and Home, a test APK from GitHub Actions) and
+  tekio.rfcs #6 (the step list, `0096/android.md`).
+- 2026-12-19: asked for a phone app that is an exact copy of the web app, as
+  fast as possible. A Capacitor wrap was recommended again, because the web's
+  screens kept growing; Peter kept native Kotlin. Asked where the code lives,
+  he chose separate repositories: the app in its own repository, which reads
+  the API's description from tekio at a pinned commit. Moving the web app out
+  of tekio as well is [0116](done/0116-web-and-api-repositories.md), and Peter
+  chose to do it first: Android waits on it.
+- 2026-12-30: every web screen draws the API's views ([0118](done/0118-views-from-the-api.md)),
+  so the app has a view for each screen it will copy. Step 1 is written on a
+  branch of `tekio.android`: the client generated from the API's description at a
+  pinned commit, the sign-in with an emailed code (RFC 0119),
+  Home inside the web's bottom bar and menu, and a build in GitHub Actions that
+  leaves a test APK and a picture of every screen. The emailed link and its PKCE
+  routes from tekio.api #48 are dropped, so nothing is added to the Supabase
+  redirect list. Peter means to publish in Google Play in January 2027.
+- 2026-12-30: Home's sheets are written too: the reads, and what is logged and
+  corrected from them (sauna, cold, sleep, morning HRV, the check-in, weight,
+  blood, and a muscle's sets). Each was drawn beside the web on the same
+  invented rows and looks the same.
+
+- 2026-12-30, later: Weights whole, Cardio, Mobility, Adaptations, Profile and
+  Settings followed on the same branch (v2.2.113 to v2.2.117), each compared with
+  the web's own pictures on the same invented rows. Three differences are kept
+  on purpose: the import reads the clipboard itself, because a year of entries is
+  no text to paste into a field; an export too large for Android's clipboard asks
+  for a later date; and a plan cannot be saved before it has a target.
+
+- 2026-12-31: `develop` created in `tekio.android` at v2.2.117 on Peter's word,
+  and tekio.api #48, which held the first Android tree, closed unmerged.
+
+## Android, from here
+
+1. **The views** each screen draws: done with [0118](done/0118-views-from-the-api.md).
+2. **The app's own repository**: the `android/` tree of tekio.api #48, the
+   client generated from `openapi.json` at a pinned commit, and a workflow that
+   leaves a test APK. #48 then closes without merging.
+3. **First look on a phone**: Home with sample data from a test build, then
+   signed in, once 0119 is switched on for staging.
+4. **Screens, in the order of daily use**: Home's sheets; Weights logging
+   (sets, holds, supersets, reordering, the finish dialog); the Planned card
+   and the week; Cardio and Mobility; Adaptations; Profile, Settings, account.
+5. **Store**: the Play developer account and its 12-tester, 14-day closed test
+   (required of new personal accounts), privacy policy, account deletion in
+   the app. Starts alongside step 4, not after it.
+6. **Health Connect** and notifications, then iOS on the same API.
+
+**The API is a public contract from step 2.** An installed app lags the API,
+so a route changes the way the schema does (`supabase/README.md`): add now,
+remove only once no released app reads it.
 
 ## Rationale
 
@@ -100,8 +155,8 @@ existing input goes through 0085's calculator, which says how it is weighed.
 ## Unresolved questions
 
 1. ~~Capacitor or React Native?~~ Answered 2026-10-05: native apps.
-2. Where the apps' code lives: in the tekio repo, or one repo per app. To
-   decide at kickoff.
+2. ~~Where the apps' code lives?~~ Answered 2026-12-19 by Peter: separate
+   repositories, one per app.
 3. Kotlin Multiplatform for shared app logic, or two independent apps.
 4. ~~Which app first?~~ Answered 2026-10-23 by Peter: Android first, then iOS
    on the same API. Started side by side with the connector (0099).
