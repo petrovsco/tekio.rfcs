@@ -2,9 +2,9 @@
 title: Clients draw the views the API computes
 authors: [Peter Petrov]
 created: 2026-12-23
-last_updated: 2026-12-30
-status: in progress
-status_note: "The web draws only what the API computes and uses neither npm package; publishing has stopped. Left: marking both packages deprecated on npm, which needs Peter's npm login."
+last_updated: 2026-12-31
+status: done
+status_note: "Done 2026-12-31: the web draws only what the API computes and uses neither npm package. Publishing has stopped, and both packages are marked deprecated on npm at 2.2.106, their last version."
 label: infra
 depends: [116]
 release: 3.0.0
@@ -78,6 +78,8 @@ release: 3.0.0
   invented rows, are the same.
 - 2026-12-30: tekio.api #91 (v2.2.107) removed the publish workflow and the
   pack script. 2.2.106 is the last version of both packages on npm.
+- 2026-12-31: all 17 versions of both packages are marked deprecated on npm,
+  with a line that points to tekio.api.
 
 ## Summary
 
@@ -148,7 +150,7 @@ After a write the web asks for the view again. The cost, accepted on
 - [x] Readiness draws from its view
 - [x] The capture screens take their read-only figures from views
 - [x] tekio.web imports neither `@tekio/core` nor `@tekio/client`
-- [ ] Publishing stopped and both packages deprecated on npm
+- [x] Publishing stopped and both packages deprecated on npm
 
 ## Unresolved questions
 

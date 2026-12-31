@@ -79,7 +79,7 @@ on 2026-10-04 partly because the app could not remind
   the API's description from tekio at a pinned commit. Moving the web app out
   of tekio as well is [0116](done/0116-web-and-api-repositories.md), and Peter
   chose to do it first: Android waits on it.
-- 2026-12-30: every web screen draws the API's views ([0118](0118-views-from-the-api.md)),
+- 2026-12-30: every web screen draws the API's views ([0118](done/0118-views-from-the-api.md)),
   so the app has a view for each screen it will copy. Step 1 is written on a
   branch of `tekio.android`: the client generated from the API's description at a
   pinned commit, the sign-in with an emailed code (RFC 0119),
@@ -104,7 +104,7 @@ on 2026-10-04 partly because the app could not remind
 
 ## Android, from here
 
-1. **The views** each screen draws: done with [0118](0118-views-from-the-api.md).
+1. **The views** each screen draws: done with [0118](done/0118-views-from-the-api.md).
 2. **The app's own repository**: the `android/` tree of tekio.api #48, the
    client generated from `openapi.json` at a pinned commit, and a workflow that
    leaves a test APK. #48 then closes without merging.
