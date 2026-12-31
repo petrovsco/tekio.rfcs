@@ -2,9 +2,9 @@
 title: Terms of Service
 authors: [Peter Petrov]
 created: 2026-10-20
-last_updated: 2026-10-20
+last_updated: 2026-12-30
 status: in progress
-status_note: "A first draft is in the app on staging (Profile → Legal → Terms of Service, v2.2.41), marked as a draft. Waits on Peter's review of the wording, the operator's details and the governing law."
+status_note: "A first draft is in the app on staging (Profile → Legal → Terms of Service, v2.2.41), marked as a draft. Waits on Peter's review of the wording, the operator's details and the governing law. Three places are out of date since the paid tier was dropped on 2026-12-21: see the unresolved questions."
 label: infra
 release: 3.0.0
 ---
@@ -35,7 +35,7 @@ unchanged.
 
 - One Terms page, reachable from Profile in one tap, in the app's voice.
 - Every rule the plan has already decided is stated, not invented: the free and
-  paid line ([0097](0097-free-and-paid-tiers.md)), the code licence (Apache 2.0,
+  paid line ([0097](done/0097-free-and-paid-tiers.md)), the code licence (Apache 2.0,
   decided 2026-10-20), error reports that carry no personal data
   ([0103](0103-error-reports-to-agent-fixes.md)), export of the user's data.
 - A health disclaimer a person reads before they act on a readiness word.
@@ -124,3 +124,9 @@ quantitative claim.
    address? Peter supplies them.
 2. Which country's law governs, and whose courts?
 3. Is 16 the right minimum age, or 18 because of the health data?
+4. The draft still says some features may carry a charge ("Free and paid"), and
+   has a whole section on subscriptions, though there is no paid tier any more
+   ([0097](done/0097-free-and-paid-tiers.md)). It also sends a reader to Profile
+   for the export, which is in Settings since the two were split. Both go in the
+   edit that takes the draft's review, in `tekio.web`'s `src/lib/terms.ts`; the
+   phone takes the words from there (`scripts/terms.sh` in `tekio.android`).
