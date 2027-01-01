@@ -2,9 +2,9 @@
 title: Our own sign-in — an emailed code and passkeys, on the web and on Android
 authors: [Peter Petrov]
 created: 2026-12-30
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 status: in progress
-status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. The API's half of step 3 is merged since 2026-12-31, its migration applied: tekio.api v2.2.110 (PR 87, a new account's first Home) and v2.2.111 (PR 89: 'Is it you?', a new email, 'It was not me', deleting the account). Its web screens are tekio.web PR 16, a draft on top of PR 11. The API's half of step 4's passkeys is merged since 2027-01-01, its migration applied: tekio.api v2.2.114 (PR 95). Their web screens are tekio.web PR 20, a draft on top of PR 16. Brevo is ready: the domain is proven and its key is a secret of the staging Worker. Next is the rest of the switch-on on staging."
+status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. The API's half of step 3 is merged since 2026-12-31, its migration applied: tekio.api v2.2.110 (PR 87, a new account's first Home) and v2.2.111 (PR 89: 'Is it you?', a new email, 'It was not me', deleting the account). Its web screens are tekio.web PR 16, a draft on top of PR 11. The API's half of step 4's passkeys is merged since 2027-01-01, its migration applied: tekio.api v2.2.114 (PR 95). Their web screens are tekio.web PR 20, a draft on top of PR 16. Since 2027-01-01 it is on in staging (tekio.api v2.2.115, PR 97), and the first real code signed in from the Android test build. Next are the emails' look (tekio.api PR 98) and the three web screens."
 label: infra
 release: 3.0.0
 ---
@@ -189,7 +189,7 @@ values may stand in a public repository.
 2. **The accounts that exist already**: a row in `signin.account` under the id
    their history is filed under, and their address in `signin.account_email`.
    Without it the first code to that address opens a new, empty account, and the
-   history seems gone.
+   history seems gone. (Done on 2027-01-01.)
 3. Hyperdrive to the database as `signin_service`, with query caching off (staging's
    is made, 2027-01-01).
 4. The ES256 key, imported and rotated in. The old secret is not revoked. (Done on
@@ -199,8 +199,7 @@ values may stand in a public repository.
    and an API key (`BREVO_API_KEY`, on the staging Worker since 2027-01-01). The
    key has no end date, but Brevo ends one that is unused for 90 days.
 6. The Worker's secrets and settings, `SIGNIN_PASSKEY_DOMAIN` (`tekio.fyi`) among
-   them, then `SIGN_IN` on. Staging has the secrets; the settings are tekio.api
-   PR 97, merged after the rows of step 2 are in.
+   them, then `SIGN_IN` on. (Done for staging on 2027-01-01, tekio.api PR 97.)
 7. The web screen (step 2 of the work, tekio.web PR 11) is merged only now: it
    knows no other sign-in, so before this it would lock everybody out of
    staging. PR 16 and then PR 20, on top of it, follow.
@@ -255,6 +254,24 @@ what it sent.
 - [ ] The API refuses to start with a missing, short or repeated key
 - [ ] No Supabase login is needed anywhere, and new ones cannot be made
 - [ ] The connector (0099) names our authorization server, or its brief says when
+
+### The emails' look
+
+Chosen by Peter on 2027-01-01 from nine drawings (number 6): the mark and the name,
+one card with a hairline, the code in large figures, rows as in the app, no new
+colour. All nine emails have it, as plain text and as HTML made from the same words.
+An email with a code holds no link. tekio.api PR 98.
+
+- **"Unsubscribe" stops the codes.** Brevo puts it on every email and takes it off
+  only on its Enterprise plan. Whoever presses it gets no code any more, and the API
+  sees no error. So a request for a code first asks Brevo to lift the block. A
+  stranger who types the address lifts it too, within the limits above.
+- **Brevo follows an HTML email**: who opened it and which link was pressed. Plain
+  text had none of that. Brevo's account has a setting that makes it anonymous, for
+  everything sent from the account, so it is Peter's to turn on. The privacy policy
+  ([0120](0120-privacy-policy.md)) has to agree with what is set.
+- **The grey picture beside the sender stays.** A logo there needs a paid
+  certificate (BIMI) at Gmail.
 
 ## Unresolved questions
 
