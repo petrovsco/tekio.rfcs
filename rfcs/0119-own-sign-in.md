@@ -267,9 +267,12 @@ An email with a code holds no link. tekio.api PR 98.
   sees no error. So a request for a code first asks Brevo to lift the block. A
   stranger who types the address lifts it too, within the limits above.
 - **Brevo follows an HTML email**: who opened it and which link was pressed. Plain
-  text had none of that. Brevo's account has a setting that makes it anonymous, for
-  everything sent from the account, so it is Peter's to turn on. The privacy policy
-  ([0120](0120-privacy-policy.md)) has to agree with what is set.
+  text had none of that. Brevo's setting "Anonymous email tracking" is on since
+  2027-01-01, for everything sent from the account: openings and presses are counted,
+  not tied to a person. The privacy policy ([0120](0120-privacy-policy.md)) has to
+  agree with that.
+- **Brevo keeps its log for one month**, and for as long a preview of every email,
+  with the code or the undo key in it. It can be told to keep no previews.
 - **The grey picture beside the sender stays.** A logo there needs a paid
   certificate (BIMI) at Gmail.
 
