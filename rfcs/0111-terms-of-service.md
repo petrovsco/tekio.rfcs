@@ -2,7 +2,7 @@
 title: Terms of Service
 authors: [Peter Petrov]
 created: 2026-10-20
-last_updated: 2026-12-30
+last_updated: 2026-12-31
 status: in progress
 status_note: "A first draft is in the app on staging (Profile → Legal → Terms of Service, v2.2.41), marked as a draft. Waits on Peter's review of the wording, the operator's details and the governing law. Three places are out of date since the paid tier was dropped on 2026-12-21: see the unresolved questions."
 label: infra
@@ -45,7 +45,7 @@ unchanged.
 ## Non-Goals
 
 - **The privacy policy.** A separate document with separate legal rules (GDPR);
-  its own RFC in workstream 8. The Terms point at it.
+  its own RFC, [0120](0120-privacy-policy.md). The Terms point at it.
 - **Recording acceptance.** A "you agreed to version N" row needs an account to
   hang on; it comes with [0003](0003-lock-the-database.md). Until then the
   Terms are shown, not signed.
