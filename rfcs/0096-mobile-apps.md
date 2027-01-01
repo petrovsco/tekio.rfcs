@@ -2,9 +2,9 @@
 title: Android and iOS apps beside the web app
 authors: [Peter Petrov]
 created: 2026-10-04
-last_updated: 2026-12-31
+last_updated: 2027-01-01
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop and matches the web's pictures on invented rows. The test build runs on a real phone since 2026-12-31, on sample data: signing in waits for 0119 to be switched on for staging. My account, with account deletion, is on develop (v2.2.118). Left for the store: the privacy policy (0120), the company's D-U-N-S number and Google Play account, and a release signing key."
+status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.120), signs in on staging with an emailed code, and was looked over on a real phone by Peter on 2027-01-01: it looks as the web does. Being written: passkeys (0119, step 5). Left for the store: the privacy policy (0120), the company's D-U-N-S number and Google Play account, and a release signing key."
 label: feature
 depends: [118, 119, 120]
 release: 3.0.0
@@ -113,6 +113,11 @@ on 2026-10-04 partly because the app could not remind
   only; a D-U-N-S number is needed instead.
 - 2026-12-31: the test build (2.2.118) is installed on a real phone, a Pixel 10
   with Android 17, and starts there. It shows sample data until signing in works.
+- 2027-01-01: the sign-in was switched on for staging, and the first real emailed
+  code signed in from the phone (v2.2.120). Peter looked the app over there: it
+  looks as the web does, which closes step 3. Until then a server in trouble was
+  worded as a lost connection; it has its own words now (tekio.android #3).
+  Passkeys on the phone, step 5 of 0119, come next.
 
 ## Android, from here
 
@@ -120,9 +125,9 @@ on 2026-10-04 partly because the app could not remind
 2. **The app's own repository**: the `android/` tree of tekio.api #48, the
    client generated from `openapi.json` at a pinned commit, and a workflow that
    leaves a test APK. #48 then closes without merging.
-3. **First look on a phone**: Home with sample data from a test build, then
-   signed in, once 0119 is switched on for staging.
-4. **Screens, in the order of daily use**: Home's sheets; Weights logging
+3. **First look on a phone**: done on 2027-01-01, with sample data and then
+   signed in.
+4. **Screens, in the order of daily use**, all done: Home's sheets; Weights logging
    (sets, holds, supersets, reordering, the finish dialog); the Planned card
    and the week; Cardio and Mobility; Adaptations; Profile, Settings, account.
 5. **Store**: an organization's Play developer account and the company's
