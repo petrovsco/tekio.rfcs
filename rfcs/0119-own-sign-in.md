@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-30
 last_updated: 2027-01-01
 status: in progress
-status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. The API's half of step 3 is merged since 2026-12-31, its migration applied: tekio.api v2.2.110 (PR 87, a new account's first Home) and v2.2.111 (PR 89: 'Is it you?', a new email, 'It was not me', deleting the account). Its web screens are tekio.web PR 16, a draft on top of PR 11. The API's half of step 4's passkeys is merged since 2027-01-01, its migration applied: tekio.api v2.2.114 (PR 95). Their web screens are tekio.web PR 20, a draft on top of PR 16. Since 2027-01-01 it is on in staging (tekio.api v2.2.115, PR 97), and the first real code signed in from the Android test build. Next are the emails' look (tekio.api PR 98) and the three web screens."
+status_note: "Steps 1 to 4 are merged in develop and on in staging since 2027-01-01: an emailed code, My account, the changes to an account and passkeys (tekio.api v2.2.116, tekio.web v2.2.113; the last merges are tekio.api PR 98 and tekio.web PR 11, 16 and 20). All three migrations are applied. The first real code signed in from the Android test build. Next are the checks on staging by a person, step 5 (passkeys in the Android app), and production's own secrets at the release."
 label: infra
 release: 3.0.0
 ---
@@ -200,9 +200,14 @@ values may stand in a public repository.
    key has no end date, but Brevo ends one that is unused for 90 days.
 6. The Worker's secrets and settings, `SIGNIN_PASSKEY_DOMAIN` (`tekio.fyi`) among
    them, then `SIGN_IN` on. (Done for staging on 2027-01-01, tekio.api PR 97.)
-7. The web screen (step 2 of the work, tekio.web PR 11) is merged only now: it
-   knows no other sign-in, so before this it would lock everybody out of
-   staging. PR 16 and then PR 20, on top of it, follow.
+7. The web screens (tekio.web PR 11, 16 and 20) are merged only now: they know no
+   other sign-in, so before this they would lock everybody out. (Done for staging
+   on 2027-01-01, v2.2.111 to v2.2.113.)
+
+**No Android key may come from a public repository.** The test build's present key
+stands in `tekio.android`, so anybody could sign an app with it and ask for
+`tekio.fyi`'s passkeys. Only private keys go into `assetlinks.json` and
+`SIGNIN_ANDROID_KEYS`.
 
 Before the app is in Google Play: `/delete-account` has to open without the
 password gate, and it has to say for how long the email service keeps a record of
