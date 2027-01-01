@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-10-04
 last_updated: 2027-01-01
 status: in progress
-status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.120), signs in on staging with an emailed code, and was looked over on a real phone by Peter on 2027-01-01: it looks as the web does. Being written: passkeys (0119, step 5). Left for the store: the privacy policy (0120), the company's D-U-N-S number and Google Play account, and a release signing key."
+status_note: "Android, in petrovsco/tekio.android: every screen of the web app is on develop (v2.2.120), signs in on staging with an emailed code, and was looked over on a real phone by Peter on 2027-01-01: it looks as the web does. Passkeys (0119, step 5) are written and wait for a private key for the test build before a phone can use them. Left for the store: the privacy policy (0120), the company's D-U-N-S number and Google Play account, and a release signing key."
 label: feature
 depends: [118, 119, 120]
 release: 3.0.0
@@ -118,6 +118,13 @@ on 2026-10-04 partly because the app could not remind
   looks as the web does, which closes step 3. Until then a server in trouble was
   worded as a lost connection; it has its own words now (tekio.android #3).
   Passkeys on the phone, step 5 of 0119, come next.
+- 2027-01-01, later: **passkeys are written** for the phone, as the web has them
+  (tekio.android #4): signing in, "Is it you?", and the list in My account.
+  Android hands a passkey only to an app whose signing key `tekio.fyi` names, and
+  the key the test build was signed with is public in `tekio.android`. Naming that
+  one would let anybody sign an app that is given people's passkeys, so it is
+  never named: the test build gets a private key of its own, kept in GitHub's
+  secrets, and a build without it offers no passkeys.
 
 ## Android, from here
 
@@ -133,7 +140,10 @@ on 2026-10-04 partly because the app could not remind
 5. **Store**: an organization's Play developer account and the company's
    D-U-N-S number for it (free, up to 30 days), the privacy policy
    ([0120](0120-privacy-policy.md)), account deletion in the app. Starts
-   alongside step 4, not after it.
+   alongside step 4, not after it. The key the store's build is signed with is
+   named, like the test build's, in `assetlinks.json` on `tekio.fyi` and in the
+   API's `SIGNIN_ANDROID_KEYS`, or passkeys do not work in it; with Google's own
+   app signing that is Google's key, read in the Play Console.
 6. **Health Connect** and notifications, then iOS on the same API.
 
 **The API is a public contract from step 2.** An installed app lags the API,
