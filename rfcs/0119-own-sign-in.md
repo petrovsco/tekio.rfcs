@@ -271,8 +271,11 @@ An email with a code holds no link. tekio.api PR 98.
   2027-01-01, for everything sent from the account: openings and presses are counted,
   not tied to a person. The privacy policy ([0120](0120-privacy-policy.md)) has to
   agree with that.
-- **Brevo keeps its log for one month**, and for as long a preview of every email,
-  with the code or the undo key in it. It can be told to keep no previews.
+- **Brevo keeps its log for one month**: to whom, when, the subject, whether it
+  arrived. It keeps no text of the emails ("Never store previews", on since
+  2027-01-01 at Peter's word, for everything sent from the account), because the
+  code or the undo key stands in it. What was sent before that day stays readable
+  there until its month ends.
 - **The grey picture beside the sender stays.** A logo there needs a paid
   certificate (BIMI) at Gmail.
 
