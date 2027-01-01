@@ -4,7 +4,7 @@ authors: [Peter Petrov]
 created: 2026-12-30
 last_updated: 2026-12-31
 status: in progress
-status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. The API's half of step 3 is merged since 2026-12-31, its migration applied: tekio.api v2.2.110 (PR 87, a new account's first Home) and v2.2.111 (PR 89: 'Is it you?', a new email, 'It was not me', deleting the account). Its web screens are tekio.web PR 16, a draft on top of PR 11. Step 4's passkeys on the web are built and wait: tekio.api PR 95, whose migration is not applied, and tekio.web PR 20, a draft on top of PR 16. Next is the switch-on on staging, which waits for Brevo."
+status_note: "Step 1 (codes, sessions, attack tests) is merged in tekio.api v2.2.104 (PR 82) and its tables are in the shared database since 2026-12-30. It stays switched off until the rest of the steps under 'Switching it on'. The web screen (step 2) is tekio.web PR 11, a draft that is merged last. The API's half of step 3 is merged since 2026-12-31, its migration applied: tekio.api v2.2.110 (PR 87, a new account's first Home) and v2.2.111 (PR 89: 'Is it you?', a new email, 'It was not me', deleting the account). Its web screens are tekio.web PR 16, a draft on top of PR 11. The API's half of step 4's passkeys is merged since 2027-01-01, its migration applied: tekio.api v2.2.114 (PR 95). Their web screens are tekio.web PR 20, a draft on top of PR 16. Brevo is ready: the domain is proven and its key is a secret of the staging Worker. Next is the rest of the switch-on on staging."
 label: infra
 release: 3.0.0
 ---
@@ -183,15 +183,17 @@ In this order, on staging first. Each step is done by hand, because none of the
 values may stand in a public repository.
 
 1. The migration (done on 2026-12-30, version `20261230162950`), the second one
-   (done on 2026-12-31, version `20261231084640`), the third for passkeys (in
-   tekio.api PR 95, not applied), then a password for `signin_service`.
+   (done on 2026-12-31, version `20261231084640`), the third for passkeys (done
+   on 2027-01-01, version `20270101082652`), then a password for `signin_service`.
 2. **The accounts that exist already**: a row in `signin.account` under the id
    their history is filed under, and their address in `signin.account_email`.
    Without it the first code to that address opens a new, empty account, and the
    history seems gone.
 3. Hyperdrive to the database as `signin_service`, with query caching off.
 4. The ES256 key, imported and rotated in. The old secret is not revoked.
-5. Brevo: `tekio.fyi` proven as a sender (SPF, DKIM, DMARC), and an API key.
+5. Brevo: `tekio.fyi` proven as a sender (DKIM and DMARC, done on 2026-12-31),
+   and an API key (`BREVO_API_KEY`, on the staging Worker since 2027-01-01). The
+   key has no end date, but Brevo ends one that is unused for 90 days.
 6. The Worker's secrets and settings, `SIGNIN_PASSKEY_DOMAIN` (`tekio.fyi`) among
    them, then `SIGN_IN` on.
 7. The web screen (step 2 of the work, tekio.web PR 11) is merged only now: it
@@ -204,8 +206,8 @@ what it sent.
 
 ### What needs Peter's word, each on its own
 
-- Each migration (additive, but on the database production uses): the first two
-  were applied on Peter's word, the third waits for it.
+- Each migration (additive, but on the database production uses): all three were
+  applied on Peter's word.
 - Importing and rotating in the signing key.
 - Every merge to `develop`, and the release.
 
